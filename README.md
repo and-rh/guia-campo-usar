@@ -21,7 +21,7 @@ Los manuales originales no están en este repositorio. Sus derechos son de sus a
 
 ## Carpetas
 
-- `docs/`: la página lista para publicar.
+- En la raíz: la página lista para publicar (`index.html`, `sw.js`, íconos). No la edites a mano, se genera desde `fuente/`.
 - `fuente/`: los textos (`cont/`), los modelos 3D (`shores.js`) y los marcajes (`marcas.js`).
 
 Para actualizar la página después de un cambio, con Node.js instalado:
