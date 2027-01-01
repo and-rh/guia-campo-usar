@@ -180,6 +180,7 @@ const kf=(f,pts,w,s=1)=>pts.map(q=>({p:aMundo(f,q[0],q[1],w),n:f.w.map(c=>c*s)})
 // Apuntalamientos. Cada texto lleva su cita: [B4:45] = BRU Lección 4, página 45 del PDF; [R7:15] = RUPEC Lección 7; [G:2-16] = GOA 2022.
 const rad=a=>a*Math.PI/180;
 const SEPARA=[0,0,0];
+const revisa=M=>M.paso('Revisar las cuñas','Con todo armado, volver a apretar las cuñas que quedaron sueltas, golpeando las dos al mismo tiempo. Revisarlas cada 12 horas y después de cada réplica.','[G:2-5] [B4:42]');
 
 // ---------- Inclinado (sólido o aéreo) ----------
 function inclinado(M,H,A,o={}){
@@ -219,22 +220,25 @@ function inclinado(M,H,A,o={}){
     P('Base canal','Armar la base con 2 laterales de 2×6×90 cm (7 clavos de 4" cada uno), fondo de 2×4×90 cm y tope de 2×4×45 cm (11 clavos). Meter el pie del transmisor contra el tope y fijarlo con 5 clavos de 4" por lado.','[B4:37] [B4:38]');
     baseCanal(M,xe,z,cl);
     const xc=xe+45;
-    P('Cuñas y anclaje','Detrás de la base: par de cuñas de 4×4, madero de 4×4 y 2 estacas de 1 m. Golpear las dos cuñas al mismo tiempo para que el sistema tome carga.','[B4:47] [B4:46]');
+    P('Anclaje al suelo','Detrás de la base: madero de 4×4 y 2 estacas de 1 m. Dejar 10 cm entre la base y el madero, para las cuñas.','[B4:47]');
     anclaje(M,xc,z);
     P('Fijar al muro','Perno de soporte al muro a través del receptor. Con pernos o fierros de sujeción el manual lo considera clase 3.','[B4:47]');
     for(const y of[y0+35,H-45])M.caja('Perno a muro','Acero ½"',-20,12,y-.8,y+.8,z-.8,z+.8,{e:[60,0,0],mat:'acero',L:null});
+    P('Cuñas: apretar al final','Par de cuñas de 4×4 entre la base y el madero. Golpear las dos al mismo tiempo, hasta que el sistema quede firme contra el muro. GOA las pone suaves antes de fijar al muro y las aprieta otra vez después.','[B4:46] [B4:42] [G:3-13]');
+    cunasAncla(M,xc,z);
     M.cota([xe,ba,z+22],[10,H,z+22],`${Math.round(L)} cm`);M.cota([-12,0,z],[-12,H,z],`${Math.round(H)} cm`);M.cota([10,-8,z+22],[xe,-8,z+22],`${Math.round(xe-10)} cm`);
   }else{
-    P('Placas del pie',`Placas de 30×30 cm por ambos lados: 8 clavos en el difusor y 5 en el transmisor.`,'[B4:44] [B4:35]');
+    P('Placas del pie',`Placas de 30×30 cm por ambos lados: 8 clavos en el difusor y 5 en el transmisor. GOA clava el lado del difusor después de apretar las cuñas, para poder ajustar. [G:3-17]`,'[B4:44] [B4:35]');
     const qx=xe-d*cA-3;M.placa('Placa del pie',xe-30,xe,0,30,[...pat(8,xe-15,5,0,24,6),...pat(5,qx,cl(qx),-A,11,6)],{z});
     const mx=(10+xe)/2,my=cl(mx);
     if(my>68){P('Diagonales','Dos diagonales de 2×4, una por lado, desde la parte baja del receptor hasta el punto medio del transmisor. 3 clavos en cada extremo.','[B4:42] [B4:30]');
     for(const s of[1,-1]){const a=s>0?z+5:z-10;M.liston('Diagonal','2×4',5,40,mx,my,10,a,a+5,{ext:6,e:[0,0,s*75],ci:'[B4:42]',pul:'Reduce el riesgo de pandeo del transmisor.',k:kz([...pat(3,5,40,0,5,5),...pat(3,mx,my,0,5,5)],s>0?z+10:z-10,s)})}}
-    P('Cuñas y soporte inferior','Detrás del pie del transmisor: par de cuñas de 4×4 y soporte inferior de 2×4 de mínimo 60 cm con 14 clavos.','[B4:45] [B4:42]');
-    M.cunas('4×4','xz',xe,xe+10,z-22.5,z+22.5,10,20,[0,20,-45],[0,20,45]);
+    P('Soporte inferior','Soporte de 2×4 de mínimo 60 cm con 14 clavos, detrás del pie del transmisor. Dejar 10 cm entre los dos, para las cuñas.','[B4:45] [B4:42]');
     M.caja('Soporte inferior','2×4',xe+10,xe+70,10,15,z-5,z+5,{e:[35,25,0],ci:'[B4:45]',k:ky(pat(14,xe+40,z,0,50,6),15,1)});
-    P('Anclaje al suelo','Madero de 4×4 con 2 estacas de 1 m detrás del difusor. Golpear las cuñas al mismo tiempo para que el sistema tome fuerza.','[B4:44] [B4:45]');
+    P('Anclaje al suelo','Madero de 4×4 con 2 estacas de 1 m detrás del difusor. Dejar 10 cm entre los dos, para las cuñas.','[B4:44] [B4:45]');
     anclaje(M,10+base,z);
+    P('Cuñas: apretar al final','Dos pares de cuñas de 4×4. Primero las de atrás del difusor, para que el receptor quede firme contra el muro. Después las del pie del transmisor, hasta que el sistema tome carga. Golpear las dos de cada par al mismo tiempo.','[B4:44] [B4:42] [G:3-17]');
+    cunasAncla(M,10+base,z);M.cunas('4×4','xz',xe,xe+10,z-22.5,z+22.5,10,20,[0,20,-45],[0,20,45]);
     M.cota([-12,0,z],[-12,H,z],`${Math.round(H)} cm`);M.cota([xe+4,ba+4,z+14],[14,H+4,z+14],`${Math.round(L)} cm`);M.cota([10,-10,z+14],[xe,-10,z+14],`${Math.round(xe-10)} cm`);
   }
   return{xe,L,t,sA,cA,cl,base,altoR,sop,nc,ba};
@@ -247,65 +251,74 @@ function baseCanal(M,xe,z,cl){
   for(const s of[1,-1]){const w=s>0?z+5:z-10;M.caja('Lateral de base canal','2×6',a,b,0,15,w,w+5,{e:[0,0,s*40],k:kz([...pat(7,xe,2.5,0,80,2.4),...(cl?pat(5,q,Math.min(10.5,Math.max(8.5,cl(q))),0,9,5):[])],s>0?z+10:z-10,s)})}
 }
 function anclaje(M,x,z,n=2){
-  M.cunas('4×4','xz',x,x+10,z-22.5,z+22.5,0,10,[0,15,-45],[0,15,45]);
   M.caja('Madero de anclaje','4×4',x+10,x+20,0,10,z-50,z+50,{e:[40,0,0]});
   for(let i=0;i<n;i++){const zz=z-30+60*i/(n-1);M.caja('Estaca','Acero 1" × 1 m',x+14,x+16.5,-75,25,zz-1.2,zz+1.2,{e:[40,60,0],mat:'acero'})}
 }
 
 // ---------- Verticales ----------
+const cunasAncla=(M,x,z)=>M.cunas('4×4','xz',x,x+10,z-22.5,z+22.5,0,10,[0,15,-45],[0,15,45]);
+
 function marco(M,H,S,o={}){ // dos transmisores con larguero y diagonales (RUPEC / GOA 2 postes)
-  const z=o.z||0,s=o.cara||1,x=S/2,P=o.P||((a,b,c)=>M.paso(a,b,c)),w=s>0?z+5:z-10,zf=s>0?z+10:z-10,top=H-10,mid=(20+top)/2;
-  P('Receptor y transmisores',`Receptor de 4×4 de ${Math.round(S+10+60)} cm, con 30 cm de saliente a cada lado. Transmisores de 4×4 de ${Math.round(H-30)} cm a ${S} cm entre ejes. Comprobar la escuadra comparando las dos diagonales.`,'[R7:15] [G:2-31]');
+  const solo=o.solo||(()=>1),z=o.z||0,s=o.cara||1,x=S/2,P=o.P||((a,b,c)=>M.paso(a,b,c)),w=s>0?z+5:z-10,zf=s>0?z+10:z-10,top=H-10,mid=(20+top)/2;
+  if(solo(1)){P('Receptor y transmisores',`Receptor de 4×4 de ${Math.round(S+10+60)} cm, con 30 cm de saliente a cada lado. Transmisores de 4×4 de ${Math.round(H-30)} cm a ${S} cm entre ejes. Comprobar la escuadra comparando las dos diagonales.`,'[R7:15] [G:2-31]');
   M.caja('Receptor','4×4',-x-35,x+35,top,H,z-5,z+5,{e:[0,40,0],ci:'[R7:13] [R7:15]',pul:'Recoge el peso de arriba. La saliente no debe superar 30 cm.'});
   for(const q of[-x,x])M.caja('Transmisor','4×4',q-5,q+5,20,top,z-5,z+5,{ci:'[R7:14]',pul:'Largo = altura libre menos receptor, difusor y cuñas.'});
-  P('Larguero central','Horizontal de 2×4 al centro, antes que las diagonales. 3 clavos en cada transmisor.','[R7:14] [B4:30]');
+  P('Larguero central','Horizontal de 2×4 al centro, antes que las diagonales. 3 clavos en cada transmisor.','[B4:30] [G:2-27]');
   M.caja('Larguero','2×4',-x-7,x+7,mid-5,mid+5,w,w+5,{e:[0,0,s*55],k:kz([...pat(3,-x,mid,0,5,5),...pat(3,x,mid,0,5,5)],zf,s)});
-  P('Medias placas superiores','Placas de 30×15 cm × 18 mm: 4 clavos en el receptor y 4 en el transmisor.','[R7:15] [G:2-11]');
-  const g=(q,a,b)=>[...pat(4,q,a,0,7,6),...pat(4,q,b,0,6,10)];
+  }const g=(q,a,b)=>[...pat(4,q,a,0,7,6),...pat(4,q,b,0,6,10)];
   const pl=(n,q,y,a,b,l)=>M.placa(n,q-7.5,q+7.5,y,y+30,g(q,a,b),{lados:l,z,med:'15×30'});
+  const dia=(y1,y2)=>M.liston('Diagonal','2×4',-x,y1,x+4,y2,10,w,w+5,{ext:7,e:[0,0,s*75],k:kz([...pat(3,-x,y1,0,5,5),...pat(3,x+4,y2,0,5,4)],zf,s)});
+  if(solo(1)){P('Medias placas superiores','Placas de 30×15 cm × 18 mm: 4 clavos en el receptor y 4 en el transmisor.','[R7:15] [G:2-11]');
   pl('Media placa superior',-x,top-20,top+5,top-10,[1,-1]);pl('Media placa superior',x,top-20,top+5,top-10,[-s]);
-  P('Difusor y cuñas',`Difusor de 4×4 del mismo largo que el receptor, nivelado y en línea con él. Un par de cuñas bajo cada transmisor, apretadas al mismo tiempo.`,'[R7:14]');
+  P('Diagonal de arriba','Diagonal de 2×4 que alcanza el receptor. 3 clavos por unión. Hasta aquí se puede armar afuera.','[G:2-27]');dia(mid+14,top+5)}
+  if(solo(2)){P('Difusor','Entrar el marco y centrarlo bajo la carga. Difusor de 4×4 del mismo largo que el receptor, nivelado y en línea con él.','[R7:14] [G:2-27]');
   M.caja('Difusor','4×4',-x-35,x+35,0,10,z-5,z+5,{e:[0,-45,0],ci:'[R7:13]'});
+  }if(solo(3)){P('Cuñas','Un par de cuñas bajo cada transmisor. Comprobar que esté a plomo y golpear las dos al mismo tiempo, hasta que el marco apriete contra la losa.','[R7:14] [G:2-27]');
   for(const q of[-x,x])M.cunas('4×4','xy',10,20,q-22.5,q+22.5,z-5,z+5,[-45,-15,0],[45,-15,0],{largoU:1});
-  P('Diagonales','Diagonales de 2×4 clavadas al final: la de arriba alcanza el receptor y la de abajo el difusor. 3 clavos por unión.','[R7:14] [G:2-31]');
-  for(const[y1,y2]of[[mid+14,top+5],[mid-14,5]])M.liston('Diagonal','2×4',-x,y1,x+4,y2,10,w,w+5,{ext:7,e:[0,0,s*75],k:kz([...pat(3,-x,y1,0,5,5),...pat(3,x+4,y2,0,5,4)],zf,s)});
+  }if(solo(4)){P('Diagonal de abajo','Con las cuñas ya apretadas, diagonal de 2×4 que alcanza el difusor. 3 clavos por unión.','[G:2-27] [G:2-5]');dia(mid-14,5);
   P('Medias placas inferiores','Placas de 30×15 cm para encerrar las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[R7:15] [G:2-11]');
   pl('Media placa inferior',-x,0,5,24.5,[1,-1]);pl('Media placa inferior',x,0,5,24.5,[-s]);
-  return{x,top,mid};
+  }return{x,top,mid};
 }
 function cubo(M,H,S){
   const h=S/2;let n=0;
-  marco(M,H,S,{z:h,cara:1,P:(a,b,c)=>M.paso('Primer marco: '+a.toLowerCase(),b,c)});
+  const nada=()=>{},dos=k=>{for(const[z,cara]of[[h,1],[-h,-1]])marco(M,H,S,{z,cara,P:nada,solo:n=>n===k})};
+  marco(M,H,S,{z:h,cara:1,solo:n=>n===1,P:(a,b,c)=>M.paso('Primer marco: '+a.toLowerCase(),b,c)});
   M.paso('Segundo marco','Armar un marco igual usando el primero como plantilla. Las diagonales deben quedar en X vistas entre marcos.','[R7:20] [G:2-31]');
-  marco(M,H,S,{z:-h,cara:-1,P:()=>{}});
-  M.paso('Ubicar los dos marcos',`Ponerlos a ${S} cm entre ejes, la misma distancia que entre transmisores. Revisar cuñas y separación.`,'[R7:20] [G:2-31]');
+  marco(M,H,S,{z:-h,cara:-1,P:nada,solo:n=>n===1});
+  M.paso('Ubicar los marcos sobre sus difusores',`Difusores de 4×4 a nivel. Poner los marcos encima, a ${S} cm entre ejes, la misma distancia que entre transmisores.`,'[R7:20] [G:2-31]');dos(2);
+  M.paso('Cuñas','Un par de cuñas bajo cada transmisor. Golpear las dos al mismo tiempo, hasta que los marcos aprieten contra la losa. Revisar la separación.','[G:2-31]');dos(3);
   const top=H-10,mid=(20+top)/2;
   M.paso('Unir con horizontales','Largueros de 2×4 por ambos costados. Empezar por el más bajo y subir.','[R7:20] [G:2-31]');
   for(const s of[1,-1]){const a=s>0?h+5:-h-10;for(const y of[mid,top-12])M.pon({n:'Larguero de unión',m:'2×4',L:S+20,p:rect(-h-10,h+10,y-5,y+5),a,b:a+5,f:'zy',g:[1,0],e:[s*60,0,0],k:kx([...pat(3,-h,y,0,5,5),...pat(3,h,y,0,5,5)],s>0?h+10:-h-10,s)})}
   M.paso('Diagonales de unión','Diagonales de 2×4 en cada rectángulo que queda. No juntar demasiadas diagonales en un mismo punto del transmisor.','[R7:20] [G:2-31]');
   for(const s of[1,-1]){const a=s>0?h+5:-h-10;for(const[y1,y2]of[[mid+14,top-26],[mid-14,40]])M.liston('Diagonal de unión','2×4',-h*s,y1,h*s,y2,10,a,a+5,{f:'zy',ext:7,e:[s*80,0,0],k:kx([...pat(3,-h*s,y1,0,5,5),...pat(3,h*s,y2,0,5,5)],s>0?h+10:-h-10,s)})}
+  M.paso('Cerrar abajo','Diagonal de abajo de cada marco, clavada al difusor, y medias placas de 30×15 cm que encierran las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[G:2-31] [G:2-11]');dos(4);
   M.paso('Revisión final','Cuñas apretadas, patrones de clavos completos y, si se puede, anclar al cielo y al piso.','[G:2-31]');
 }
 // ---------- Marcos de vano ----------
 function vano(M,W,Hv,o={}){ // ventana y puerta armadas en el sitio. Origen: esquina inferior izquierda del vano
   const P=(a,b,c)=>M.paso(a,b,c),puerta=o.puerta;
   const k5=5;
-  P('Receptor',`Receptor de 4×4 de ${W-5} cm arriba del vano. Un par de cuñas de 2×4 en un extremo, golpeadas al mismo tiempo hasta que quede comprimido.`,'[B4:49]');
+  P('Receptor',`Receptor de 4×4 de ${W-5} cm arriba del vano. Un par de cuñas de 2×4 en un extremo, golpeadas al mismo tiempo hasta que quede comprimido. Estas cuñas van ahora porque sostienen el receptor.`,'[B4:49]');
   M.caja('Receptor','4×4',5,W,Hv-10,Hv,-5,5,{e:[0,35,0],ci:'[B4:49]'});
   M.cunas('2×4','xz',0,5,-15,15,Hv-10,Hv,[-15,20,-35],[-15,20,35]);
   P('Difusor','Difusor de 4×4 abajo, con las cuñas de 2×4 en el extremo contrario a las del receptor. Nivelar con rellenos.','[B4:50]');
   M.caja('Difusor','4×4',0,W-5,0,10,-5,5,{e:[0,-35,0],ci:'[B4:50]'});
   M.cunas('2×4','xz',W-5,W,-15,15,0,10,[15,-20,-35],[15,-20,35]);
   const LT=Hv-25;
-  P('Transmisores',`Dos transmisores de 4×4 de ${LT} cm. El primero va del lado de las cuñas del receptor, para que no se mueva si se aflojan. Cada uno se aprieta con un par de cuñas abajo.`,'[B4:50] [G:2-51]');
-  for(const[x,d]of[[5,-1],[W-15,1]]){M.caja('Transmisor','4×4',x,x+10,15,Hv-10,-5,5,{e:[d*35,0,0],ci:'[B4:50]'});M.cunas('2×4','zy',10,15,-15,15,x,x+10,[d*35,-10,-35],[d*35,-10,35],{largoU:1})}
+  P('Transmisores',`Dos transmisores de 4×4 de ${LT} cm. El primero va del lado de las cuñas del receptor, para que no se mueva si se aflojan. Dejarlos a plomo.`,'[B4:50] [G:2-51]');
+  for(const[x,d]of[[5,-1],[W-15,1]]){M.caja('Transmisor','4×4',x,x+10,15,Hv-10,-5,5,{e:[d*35,0,0],ci:'[B4:50]'})}
   if(puerta){
     P('Cuñas de media altura','A 1 m de altura clavar por su lado recto una cuña de 4×4 en cada transmisor, con la punta hacia abajo.','[B4:51]');
     M.pon({n:'Cuña de apoyo',m:'4×4',L:45,corte:'en diagonal',p:[[15,100],[25,100],[15,55]],a:-5,b:5,g:[0,1],e:[-10,-25,0],k:kx(pat(3,0,90,90,10,4),25,1).map(q=>({...q,p:[22,q.p[1],q.p[2]]}))});
     M.pon({n:'Cuña de apoyo',m:'4×4',L:45,corte:'en diagonal',p:[[W-15,100],[W-25,100],[W-15,55]],a:-5,b:5,g:[0,1],e:[10,-25,0],k:kx(pat(3,0,90,90,10,4),W-22,-1)});
-    P('Horizontal central',`Horizontal de 4×4 sobre esas cuñas, apretado con dos cuñas de 2×4 para comprimir los transmisores. Largo: el del difusor menos el ancho de los dos transmisores y las cuñas.`,'[B4:51] [R7:18]');
-    M.caja('Horizontal central','4×4',20,W-15,100,110,-5,5,{e:[0,30,0]});M.cunas('2×4','xz',15,20,-15,15,100,110,[0,30,-35],[0,30,35]);
+    P('Horizontal central',`Horizontal de 4×4 sobre esas cuñas. Dejar 5 cm para el par de cuñas que lo aprieta. Largo: el del difusor menos el ancho de los dos transmisores y las cuñas.`,'[B4:51] [R7:18]');
+    M.caja('Horizontal central','4×4',20,W-15,100,110,-5,5,{e:[0,30,0]});
   }
+  P('Apretar las cuñas',puerta?'Un par de cuñas de 2×4 bajo cada transmisor y otro en el horizontal, que comprime los transmisores. Después volver a apretar las del receptor y del difusor. Golpear las dos de cada par al mismo tiempo.':'Un par de cuñas de 2×4 bajo cada transmisor. Después volver a apretar las del receptor y del difusor. Golpear las dos de cada par al mismo tiempo.',puerta?'[G:2-51] [B4:51]':'[G:2-51] [B4:50]');
+  for(const[x,d]of[[5,-1],[W-15,1]])M.cunas('2×4','zy',10,15,-15,15,x,x+10,[d*35,-10,-35],[d*35,-10,35],{largoU:1});
+  if(puerta)M.cunas('2×4','xz',15,20,-15,15,100,110,[0,30,-35],[0,30,35]);
   P('Placas triangulares','Placas triangulares de terciado de 18 mm donde el receptor y el difusor tocan el transmisor sin cuñas.','[B4:50] [B4:35]');
   const tri=(x,y,dx,dy)=>M.placa('Placa triangular',0,0,0,0,[...pat(8,x+dx*12,y+dy*5,0,18,6),...pat(5,x+dx*5,y+dy*19,90,9,5)],{p:[[x,y],[x+dx*30,y],[x,y+dy*30]],med:'30×30 triangular'});
   tri(W-5,Hv,-1,-1);
@@ -319,7 +332,7 @@ function vano(M,W,Hv,o={}){ // ventana y puerta armadas en el sitio. Origen: esq
     const a=puerta?124:58,b=Hv-44;M.liston('Tirante','2×4',10,a,W-10,b,10,5,10,{ext:5,e:[0,0,70],k:kz([...pat(3,10,a,0,5,5),...pat(3,W-10,b,0,5,5)],10,1)});
     M.liston('Tirante','2×4',10,b,W-10,a,10,-10,-5,{ext:5,e:[0,0,-70],k:kz([...pat(3,10,b,0,5,5),...pat(3,W-10,a,0,5,5)],-10,-1)});
   }
-  M.cota([0,-22,0],[W,-22,0],`Vano ${W} cm`);M.cota([-22,0,0],[-22,Hv,0],`Vano ${Hv} cm`);
+  revisa(M);M.cota([0,-22,0],[W,-22,0],`Vano ${W} cm`);M.cota([-22,0,0],[-22,Hv,0],`Vano ${Hv} cm`);
   M.muro(-60,0,puerta?0:-60,Hv+60,-25,0);M.muro(W,W+60,puerta?0:-60,Hv+60,-25,0);M.muro(0,W,Hv,Hv+60,-25,0);if(!puerta)M.muro(0,W,-60,0,-25,0);
 }
 
@@ -348,12 +361,12 @@ function pisoInclinado(M,ang,h1,S,tipo,sepP){
     p=corta(p,0,-1,-baj);p=corta(p,-s,c,-s*x+c*yL(x));
     const L=Math.hypot(b-x,yL(x)-baj);medT[i]=L;
     M.pon({n:i?'Transmisor largo':'Transmisor corto',m:'4×4',L:Math.round(L),corte:conn?`abajo ${ang}°`:`arriba ${ang}°`,p,a:z-5,b:z+5,g:[b-x||0,10-yL(x)],e:[0,0,Math.sign(z)*25]})});
-  if(!conn){P('Cuñas (opcionales)','Un par de cuñas de 4×4 bajo cada transmisor, igual que en los verticales.','[R7:29]');
-    for(const z of zs)for(const x of[x1,x2])M.cunas('4×4','xy',10,20,x-22.5,x+22.5,z-5,z+5,[-40,-10,0],[40,-10,0],{largoU:1})}
   P('Frenos',conn?'Un freno de 2×4 × 46 cm con 11 clavos, apretado contra el pie de cada transmisor.':'Un freno de 2×4 × 46 cm con 11 clavos bajo el receptor, contra la cabeza de cada transmisor, del lado alto de la losa.',conn?'[R7:26] [G:2-41]':'[R7:29] [G:2-44]');
   for(const z of zs)for(const x of(conn?[x1,x2]:[0,S])){
     if(conn){const q=x+5/c+.5;M.caja('Freno','2×4',q,q+46,10,15,z-5,z+5,{e:[20,25,0],k:ky(pat(11,q+23,z,0,38,6),15,1)})}
     else{const q=(5+2.5*s)/c+.5,f={o:[x+q*c,yL(x)+q*s,z],u:[c,s,0],v:[0,0,1],w:[s,-c,0]};M.pon({n:'Freno',m:'2×4',L:46,p:rect(0,46,-5,5),a:0,b:5,f,g:[1,0],e:[25,-20,0],k:kf(f,pat(11,23,0,0,38,6),5)})}}
+  if(!conn){P('Cuñas (opcionales)','Un par de cuñas de 4×4 bajo cada transmisor, igual que en los verticales.','[R7:29]');
+    for(const z of zs)for(const x of[x1,x2])M.cunas('4×4','xy',10,20,x-22.5,x+22.5,z-5,z+5,[-40,-10,0],[40,-10,0],{largoU:1})}
   P('Anclar',conn?'Fijar el difusor con al menos 2 anclajes de ½" o 2 estacas de 1" × 90 cm por difusor.':'Fijar el receptor a la losa con 2 anclajes de 1,3 × 22 cm, o barra de 20 cm que entre al menos 10 cm. Después fijar el difusor.',conn?'[R7:26] [R7:27]':'[R7:29]');
   for(const z of zs)for(const q of[10,22]){const x=conn?dif1-q:xf-q*1;
     if(conn)M.caja('Anclaje','Acero',x-1,x+1,-40,16,z-1,z+1,{e:[0,50,0],mat:'acero',L:null});
@@ -375,6 +388,7 @@ function pisoInclinado(M,ang,h1,S,tipo,sepP){
   {const{f,Lp}=lado(S,x2,yL(S),1);const ys=Lp>150?[Lp*.5,Lp-14]:[Lp-14],ini=conn?24:34;
     for(const y of[...ys,ini])M.pon({n:'Horizontal de unión',m:'2×4',L:sepP+10,p:rect(-h-5,h+5,y-5,y+5),a:0,b:5,f,g:[1,0],e:[55,0,0],k:kf(f,[...pat(3,-h,y,0,5,5),...pat(3,h,y,0,5,5)],5)});
     M.liston('Diagonal de unión','2×4',-h,ini+12,h,Lp-26,10,0,5,{f,ext:5,e:[75,0,0],k:kf(f,[...pat(3,-h,ini+12,0,5,5),...pat(3,h,Lp-26,0,5,5)],5)})}
+  if(!conn)revisa(M);
   const e=14,lx0=xi-20,lx1=xf+20;
   M.losa={ang:a,x0:lx0,x1:lx1,y0:yL(0)+10/c,esp:e,z0:-sepP/2-45,z1:sepP/2+45};
   M.cota([0,0,zs[0]+24],[0,yL(0),zs[0]+24],`h1 ${Math.round(yL(0)-10)}`);M.cota([S,0,zs[0]+24],[S,yL(S),zs[0]+24],`h2 ${Math.round(yL(S)-10)}`);
@@ -405,14 +419,14 @@ const SHORES=[
 {id:'inclinados-unidos',n:'Inclinados conectados',g:'Inclinados (muros)',sub:'Tres sistemas amarrados, clase 3',clase:'3',carga:'Suma de cada sistema',cc:'[B4:48]',lam:['g103'],
  uso:'Todos los inclinados deben quedar conectados entre sí con largueros y diagonales en X o V. Con dos o más conectados es clase 3 y la resistencia es la suma. [B4:48]',
  pr:[{k:'H',n:'Altura del punto de apoyo',min:180,max:365,v:260,st:5,u:'cm'},{k:'A',n:'Ángulo con el suelo',op:[45,60],v:60,u:'°'},{k:'S',n:'Separación entre sistemas',min:150,max:300,v:240,st:10,u:'cm'}],
- hacer(M,v){let r;M.paso('Armar tres inclinados sólidos',`Cada uno como indica su propia ficha, a ${v.S} cm entre ejes.`,'[B4:48] [B4:43]');for(const z of[-v.S,0,v.S]){const c=M.cotas.length;r=inclinado(M,v.H,v.A,{z,P:()=>{}});if(z!==v.S)M.cotas.length=c}
+ hacer(M,v){let r;M.paso('Armar tres inclinados sólidos',`Cada uno como indica su propia ficha, a ${v.S} cm entre ejes, con sus cuñas ya apretadas. Los largueros van después de las cuñas.`,'[B4:48] [B4:43] [G:3-18]');for(const z of[-v.S,0,v.S]){const c=M.cotas.length;r=inclinado(M,v.H,v.A,{z,P:()=>{}});if(z!==v.S)M.cotas.length=c}
   const{cA,sA}=r,n=[sA,cA,0],u=[cA,-sA,0],o=[13.8,v.H,0],LL=r.L,f=w=>({o:o.map((q,i)=>q+n[i]*w),u:[0,0,1],v:u,w:n});
   const a=35,b=LL-38,S=v.S;
   M.paso('Largueros horizontales','Uno en la parte alta de los transmisores y otro en la parte baja. Mínimo 2×4. 3 clavos en cada transmisor.','[B4:48] [G:3-7]');
   for(const y of[a,b])M.pon({n:'Larguero de unión',m:'2×4',L:2*S+20,p:rect(-S-10,S+10,y-5,y+5),a:0,b:5,f:f(0),g:[1,0],e:n.map(q=>q*60),k:kf(f(0),[-S,0,S].flatMap(z=>pat(3,z,y,0,5,5)),5)});
   M.paso('Diagonales en X','Desde la parte baja del primer sistema hasta la parte alta del último, clavadas a cada transmisor que cruzan.','[B4:48] [G:3-7]');
   const d1=(b-a)-26;[[0,1],[5,-1]].forEach(([w,s])=>{const k=z=>(a+b)/2+s*(z/S)*d1/2;M.liston('Diagonal en X','2×4',-S,k(-S),S,k(S),10,w,w+5,{f:f(0),ext:8,e:n.map(q=>q*(80+w*6)),k:kf(f(0),[-S,S,...(w?[0]:[])].flatMap(z=>pat(3,z,k(z),0,5,5)),w+5)})});
-  M.cota([r.xe+30,20,-S],[r.xe+30,20,0],`${S} cm`);M.muro(-30,0,0,Math.max(v.H+130,330),-S-70,S+70);return r},
+  revisa(M);M.cota([r.xe+30,20,-S],[r.xe+30,20,0],`${S} cm`);M.muro(-30,0,0,Math.max(v.H+130,330),-S-70,S+70);return r},
  medir:(v,r)=>[['Separación entre sistemas',`${v.S} cm`,'[B4:48] [G:3-7]'],['Largo de cada transmisor',`${Math.round((v.H-10)*(v.A===60?1.15:1.41))} cm`,'[B4:41]'],['Largueros',`${2*v.S+20} cm (o empalmar en el centro del transmisor)`,'modelo [G:3-7]']],
  mt:['Si el muro se desmorona, poner terciado de 18 mm detrás del receptor. [B4:48]','Empalme de largueros: al centro del transmisor, cubierto con media placa y 8 clavos. [G:3-7]','Transmisor 4×4 de más de 11 pies (3,35 m): requiere larguero al medio. [G:3-7]','Entre paños con X: máximo 40 pies (12 m) entre centros. [G:3-7]'],
  uniones:['x3','x5','incl-sup'],
@@ -444,8 +458,9 @@ const SHORES=[
    const y1=H1-60,y2=H1+45,y3=y1+10;
    const h=(x1,ya,x2,yb)=>M.liston('Diagonal','2×4',x1,ya,x2,yb,10,a,a+5,{ext:7,e:[0,0,s*70],k:kz([...pat(3,x1,ya,0,5,5),...pat(3,x2,yb,0,5,5)],z,s)});
    h(5,42,inv(H2*.45),H2*.45);h(5,H1+75>hu-45&&H1+75<hu+45?hu-45:H1+75,inv(H2*.45+30),H2*.45+30)}
-  P('Anclaje','Madero de 4×4, cuñas y 2 estacas de 1 m.','[R7:34]');anclaje(M,10+base,0);
-  P('Conectar los sistemas','Repetir hasta tener al menos tres en paralelo y unirlos con diagonales y horizontales, con las mismas distancias que los inclinados normales.','[R7:33]');
+  P('Anclaje','Madero de 4×4 y 2 estacas de 1 m detrás del difusor. Dejar 10 cm entre los dos, para las cuñas.','[R7:34]');anclaje(M,10+base,0);
+  P('Cuñas del anclaje','Par de cuñas de 4×4 entre el difusor y el madero. Golpear las dos al mismo tiempo. Después volver a apretar las del pie de cada transmisor.','[R7:34] [B4:42]');cunasAncla(M,10+base,0);
+  P('Conectar los sistemas','Repetir hasta tener al menos tres en paralelo y unirlos con diagonales y horizontales, con las mismas distancias que los inclinados normales.','[R7:33]');revisa(M);
   M.cota([-12,0,0],[-12,H1,0],`${H1} cm`);M.cota([-30,0,0],[-30,H2,0],`${Math.round(H2)} cm`);M.cota([xe[0],-10,14],[xe[1],-10,14],`${Math.round(xe[1]-xe[0])} cm`);M.muro(-30,0,0,top+40,-110,110);return{H2,xe}},
  medir:(v,r)=>[['Distancia entre pies de transmisores','máximo 120 cm','[R7:34]'],['Distancia entre apoyos en el muro (a 60°)',`${Math.round(r.H2-v.H)} cm en el modelo`,'[R7:33]'],['Apoyo alto',`${Math.round(r.H2)} cm`,'modelo']],
  mt:['Armar a 1,5 veces la altura total. [R7:33]','Empalmar por los dos costados y apoyar el empalme con una diagonal u horizontal. [R7:44]','Si un madero se une a 3,20 m, el vecino se une a 2,70 m: siempre 50 cm de diferencia. [R7:45]','Cuñas de 4×4 como escalones para subir, nunca sobre el empalme. [R7:41]'],
@@ -470,9 +485,10 @@ const SHORES=[
    P(i?'Base canal del alto':'Base canal del bajo','Base canal en el pie. Si los apoyos están más cerca que 1,80 m puede ser más corta que 90 cm.','[R7:36] [R7:43]');baseCanal(M,xe[i],0,cl)});
   P('Refuerzos contra el pandeo','Diagonales de 2×4 por ambos lados entre receptor y transmisores.','[R7:36]');
   const inv=y=>13.8-5*sA+(H2-2.5-y)/t;for(const s of[1,-1]){const a=s>0?5:-10,z=s>0?10:-10;for(const[ya,yb]of[[y0+12,H2*.42],[Math.abs(H1+75-hu)<45?hu-45:H1+75,H2*.42+30]]){const xb=inv(yb);M.liston('Diagonal','2×4',5,ya,xb,yb,10,a,a+5,{ext:7,e:[0,0,s*70],k:kz([...pat(3,5,ya,0,5,5),...pat(3,xb,yb,0,5,5)],z,s)})}}
-  P('Cuñas y anclaje','Cuñas de 4×4 y difusor de 4×4 con 2 estacas de 1 m detrás de la última base. Una vez tomada la fuerza, estaca detrás de cada base.','[R7:37] [R7:43]');
+  P('Anclaje','Madero de 4×4 con 2 estacas de 1 m detrás de la última base. Dejar 10 cm entre los dos, para las cuñas.','[R7:37]');
   const a=xe[0]+45,b=xe[1]-45;if(b-a>4)M.caja('Separador entre bases','4×4',a,b,0,10,-5,5,{e:[0,-30,0]});anclaje(M,xe[1]+45,0);
-  P('Conectar los sistemas','Repetir hasta tres o más en paralelo y unirlos con diagonales y horizontales.','[R7:36]');
+  P('Cuñas','Par de cuñas de 4×4 entre la última base y el madero. Golpear las dos al mismo tiempo. Una vez tomada la fuerza, estaca detrás de cada base.','[R7:37] [R7:43]');cunasAncla(M,xe[1]+45,0);
+  P('Conectar los sistemas','Repetir hasta tres o más en paralelo y unirlos con diagonales y horizontales.','[R7:36]');revisa(M);
   M.cota([-12,0,0],[-12,H1,0],`${H1} cm`);M.cota([-30,0,0],[-30,H2,0],`${Math.round(H2)} cm`);M.cota([xe[0],-10,14],[xe[1],-10,14],`${Math.round(xe[1]-xe[0])} cm`);M.muro(-30,0,0,top+40,-110,110);M.escombro=[10,xe[0]-50];return{H2,xe}},
  medir:(v,r)=>[['Distancia entre bases','máximo 120 cm','[R7:37]'],['Distancia entre receptores en el muro','máximo 180 cm','[R7:39]'],['Ángulo receptor con transmisor','30°','[R7:39]'],['Ángulo transmisor con difusor','60°','[R7:39]']],
  mt:['Calcular la base canal al hacer el diseño. [R7:42]','Armar a 1,5 veces la altura total. [R7:36]'],uniones:['incl-sup','canal','empalme','x3'],
@@ -506,8 +522,8 @@ const SHORES=[
   M.paso('Placas superiores','Placas de 30×30 cm × 18 mm por ambos lados: 8 clavos en el receptor y 5 en el transmisor.','[B4:53] [B4:35]');
   M.placa('Placa superior',-15,15,t-20,H,[...pat(8,0,t+5,0,24,6),...pat(5,0,t-10,90,13,6)]);
   M.paso('Difusor','Difusor de 4×4 × 90 cm en el piso, a nivel y justo bajo el receptor.','[B4:54]');M.caja('Difusor','4×4',-45,45,0,10,-5,5,{e:[0,-35,0]});
-  M.paso('Cuñas','Entrar la T armada, centrarla bajo la carga y golpear el par de cuñas al mismo tiempo.','[B4:54]');M.cunas('4×4','xy',10,20,-22.5,22.5,-5,5,[-45,0,0],[45,0,0],{largoU:1});
-  M.paso('Placas inferiores','Placas de 30×15 cm para encerrar las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[B4:53] [G:2-11]');M.placa('Placa inferior',-7.5,7.5,0,30,[...pat(4,0,5,0,7,6),...pat(4,0,24.5,0,6,7)],{med:'15×30'});
+  M.paso('Cuñas: apretar al final','Entrar la T armada y centrarla bajo la carga. Comprobar que esté a plomo y golpear el par de cuñas al mismo tiempo.','[B4:54] [G:2-17]');M.cunas('4×4','xy',10,20,-22.5,22.5,-5,5,[-45,0,0],[45,0,0],{largoU:1});
+  M.paso('Cerrar con placas','Placas de 30×15 cm para encerrar las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[B4:53] [G:2-11]');M.placa('Placa inferior',-7.5,7.5,0,30,[...pat(4,0,5,0,7,6),...pat(4,0,24.5,0,6,7)],{med:'15×30'});
   M.cota([-58,0,0],[-58,H,0],`${H} cm`);M.cota([14,20,8],[14,t,8],`${H-30} cm`);M.muro(-90,90,H,H+14,-70,70,'losa');return{}},
  medir:v=>[['Altura libre (la menor de 3)',`${v.H} cm`,'[B4:54]'],['Menos receptor','− 10 cm','[B4:54]'],['Menos difusor','− 10 cm','[B4:54]'],['Menos cuñas 4×4','− 10 cm','[B4:54]'],['Transmisor',`${v.H-30} cm`,'cálculo']],
  mt:['Con cuñas de 2×4 se descuentan 5 cm en vez de 10.','Entran dos personas: una mide y la otra vigila el entorno. [R7:14]','Medir la sección real de la madera: los descuentos usan la medida nominal (4×4 = 10×10 cm).'],
@@ -524,9 +540,10 @@ const SHORES=[
   M.placa('Placa doble superior',-30,30,t-20,H,[...pat(14,0,t+5,0,52,6),...pat(5,-q,t-10,90,13,6),...pat(5,q,t-10,90,13,6)],{med:'30×60'});
   M.paso('Placa doble central','Placas de 30×60 cm a media altura: 8 clavos en cada transmisor.','[B4:53] [G:2-11]');
   M.placa('Placa doble central',-30,30,mid-15,mid+15,[...pat(8,-q,mid,90,24,6),...pat(8,q,mid,90,24,6)],{med:'30×60'});
-  M.paso('Difusor y cuñas','Difusor de 4×4 × 90 cm a nivel. Par de cuñas de 4×4 bajo cada transmisor.','[B4:53]');M.caja('Difusor','4×4',-45,45,0,10,-5,5,{e:[0,-35,0]});
+  M.paso('Difusor','Entrar la doble T armada y centrarla bajo la carga. Difusor de 4×4 × 90 cm a nivel.','[B4:53] [G:2-21]');M.caja('Difusor','4×4',-45,45,0,10,-5,5,{e:[0,-35,0]});
+  M.paso('Cuñas: apretar al final','Par de cuñas de 4×4 bajo cada transmisor. Comprobar que esté a plomo y golpear las dos al mismo tiempo.','[B4:53] [G:2-21]');
   for(const x of[-q,q])M.cunas('4×4','zy',10,20,-22.5,22.5,x-5,x+5,[0,-5,-50],[0,-5,50],{largoU:1});
-  M.paso('Medias placas inferiores','Placas de 30×15 cm en cada pie: 4 clavos en el difusor y 4 en el transmisor.','[B4:53] [G:2-11]');
+  M.paso('Cerrar con medias placas','Placas de 30×15 cm en cada pie, para encerrar las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[B4:53] [G:2-11]');
   for(const x of[-q,q])M.caja('Media placa inferior','Terciado 18 mm',x-5,x+5,0,30,0,0,{nolista:1}),M.piezas.pop();
   for(const x of[-q,q]){const s=Math.sign(x);M.pon({n:'Media placa inferior',m:'Terciado 18 mm',med:'15×30',L:null,p:rect(-5,5,0,30),a:s>0?x+5:x-6.8,b:s>0?x+6.8:x-5,f:'zy',g:[0,1],e:[s*40,0,0],ck:'placa',k:kx([...pat(4,0,5,0,6,6),...pat(4,0,24.5,0,6,7)],s>0?x+6.8:x-6.8,s)})}
   M.cota([-58,0,0],[-58,H,0],`${H} cm`);M.cota([-q,-10,8],[q,-10,8],'45 cm');M.cota([40,20,8],[40,t,8],`${H-30} cm`);M.muro(-100,100,H,H+14,-70,70,'losa');return{}},
@@ -537,11 +554,11 @@ const SHORES=[
 {id:'vertical-2',n:'Vertical de 2 transmisores',g:'Verticales (pisos y cielos)',sub:'Marco con larguero y diagonales',clase:'2',carga:v=>v.H<=240?'7.500 kg':v.H<=300?'4.500 kg':'3.000 kg',cc:'[R7:15]',lam:['g62'],
  uso:'RUPEC lo llama "vertical doble T (clase 2)". Con dos iguales unidos se forma el cubo de poder. [R7:13] [R7:20]',
  pr:[{k:'H',n:'Altura libre piso a cielo',min:180,max:360,v:240,st:5,u:'cm'},{k:'S',n:'Separación entre transmisores',min:90,max:120,v:120,st:5,u:'cm'}],
- hacer(M,v){marco(M,v.H,v.S);M.cota([-v.S/2-48,0,0],[-v.S/2-48,v.H,0],`${v.H} cm`);M.cota([-v.S/2,-10,8],[v.S/2,-10,8],`${v.S} cm`);M.cota([v.S/2,v.H-16,14],[v.S/2+35,v.H-16,14],'30 cm');M.muro(-v.S/2-70,v.S/2+70,v.H,v.H+14,-70,70,'losa');return{}},
+ hacer(M,v){marco(M,v.H,v.S);revisa(M);M.cota([-v.S/2-48,0,0],[-v.S/2-48,v.H,0],`${v.H} cm`);M.cota([-v.S/2,-10,8],[v.S/2,-10,8],`${v.S} cm`);M.cota([v.S/2,v.H-16,14],[v.S/2+35,v.H-16,14],'30 cm');M.muro(-v.S/2-70,v.S/2+70,v.H,v.H+14,-70,70,'losa');return{}},
  medir:v=>[['Altura libre (la menor de 3)',`${v.H} cm`,'[R7:14]'],['Menos receptor, difusor y cuñas','− 30 cm','[R7:14]'],['Transmisores',`${v.H-30} cm`,'cálculo'],['Receptor y difusor',`${v.S+70} cm`,'[R7:15]'],['Pasillo libre a los muros','80 cm por lado','[R7:15]']],
  mt:['Receptor en contra de las vigas del cielo. [R7:15]','Saliente del receptor: máximo 30 cm. [R7:15]','Separación máxima 1,20 m, para evitar el pandeo. [R7:15]'],uniones:['media','x3'],
  tabla:{c:'[R7:15]',h:['Altura','Carga total'],f:[['2,4 m','7.500 kg'],['3,0 m','4.500 kg'],['3,6 m (máx.)','3.000 kg']]},
- ojo:['**Nombre.** En BRU "doble T" son dos transmisores juntos con placas de 30×60 [B4:53]; en RUPEC es este marco abierto [R7:15]. GOA lo llama "2-post" [G:2-26]. Aclararlo al pedir materiales.','**Carga por altura.** GOA da 16.000, 10.000 y 7.000 lb (7.257, 4.536 y 3.175 kg) a 8, 10 y 12 pies [G:2-26].']},
+ ojo:['**Orden de las cuñas.** RUPEC ajusta las cuñas y después clava el larguero y las diagonales [R7:14]. GOA arma antes el larguero y la diagonal de arriba, y deja para después de las cuñas solo la diagonal de abajo y las placas que las encierran [G:2-27]. El modelo sigue a GOA, que deja las cuñas más cerca del final.','**Nombre.** En BRU "doble T" son dos transmisores juntos con placas de 30×60 [B4:53]; en RUPEC es este marco abierto [R7:15]. GOA lo llama "2-post" [G:2-26]. Aclararlo al pedir materiales.','**Carga por altura.** GOA da 16.000, 10.000 y 7.000 lb (7.257, 4.536 y 3.175 kg) a 8, 10 y 12 pies [G:2-26].']},
 {id:'vertical-multi',n:'Vertical de varios transmisores',g:'Verticales (pisos y cielos)',sub:'Tres o más postes en línea',clase:'2',carga:v=>`${kg(v.N*(v.H<=244?3200:v.H<=305?2000:1400))} kg (${v.N} postes)`,cc:'[B4:31]',lam:['g58'],
  uso:'Para losas largas. Normalmente se arma en el sitio, con apuntalamientos puntuales puestos antes. [G:2-22]',
  pr:[{k:'H',n:'Altura libre piso a cielo',min:180,max:365,v:260,st:5,u:'cm'},{k:'N',n:'Transmisores',op:[3,4,5],v:4,u:''},{k:'S',n:'Separación entre ejes',min:60,max:120,v:100,st:5,u:'cm'}],
@@ -550,15 +567,16 @@ const SHORES=[
   M.paso('Medir',`Poner el receptor sobre el difusor y medir desde arriba del receptor hasta la losa, en los extremos y al medio. Descontar las cuñas y usar la menor.`,'[G:2-23]');
   M.paso('Receptor','Subir el receptor, en escuadra y en línea con el difusor. Calzar con rellenos contra la losa.','[G:2-23]');M.caja('Receptor','4×4',-L-30,L+30,t,H,-5,5,{e:[0,40,0]});
   M.paso('Transmisores',`Los dos primeros a 30 cm (12") de los extremos. Máximo 1,22 m (4 pies) entre ejes en 4×4. Largo ${H-25} cm con cuñas de 2×4.`,'[G:2-23]');for(const x of xs)M.caja('Transmisor','4×4',x-5,x+5,15,t,-5,5);
-  M.paso('Cuñas','Un par de cuñas de 2×4 sobre el difusor bajo cada transmisor. Golpear al mismo tiempo.','[G:2-23]');for(const x of xs)M.cunas('2×4','xy',10,15,x-15,x+15,-5,5,[-30,-15,0],[30,-15,0],{largoU:1});
+  const g=(x,a,b)=>[...pat(4,x,a,0,7,6),...pat(4,x,b,0,6,9)];
+  M.paso('Medias placas de arriba','Por una cara, salvo donde llega la diagonal. 4 clavos en cada madero.','[G:2-23] [G:2-24]');xs.forEach((x,i)=>{if(i&&i!==N-1)M.placa('Media placa superior',x-7.5,x+7.5,t-20,H,g(x,t+5,t-11),{lados:[1],med:'15×30'})});
+  M.paso('Cuñas','Un par de cuñas de 2×4 sobre el difusor bajo cada transmisor. Golpear las dos al mismo tiempo. Los refuerzos se clavan después de apretar.','[G:2-23] [G:2-5]');for(const x of xs)M.cunas('2×4','xy',10,15,x-15,x+15,-5,5,[-30,-15,0],[30,-15,0],{largoU:1});
   if(H>244){M.paso('Larguero central','Necesario si los postes 4×4 pasan de 8 pies (2,44 m). 5 clavos por poste. Va antes que las diagonales.','[G:2-24]');M.caja('Larguero','Terciado 15 cm de ancho',-L-7,L+7,mid-7.5,mid+7.5,5,6.8,{med:`${Math.round(2*L+14)}×15`,L:null,e:[0,0,45],ck:'placa',k:kz(xs.flatMap(x=>pat(5,x,mid,90,10,6)),6.8,1)})}
   M.paso('Diagonales en X','Una de 2×6 por cada cara, en sentidos opuestos, de difusor a receptor, clavada a cada poste. 5 clavos en los extremos.','[G:2-23] [G:2-24]');
   const d=(s,w,y1,y2)=>M.liston('Diagonal','2×6',-L-12,y1,L+12,y2,15,w,w+5,{ext:8,e:[0,0,s*75],k:kz(xs.flatMap((x,i)=>{const y=y1+(y2-y1)*(x+L+12)/(2*L+24);return pat(5,x,y,90,8,6)}).concat(pat(5,-L-14,y1,0,6,7),pat(5,L+14,y2,0,6,7)),s>0?w+5:w,s)});
   d(1,H>244?6.8:5,t+3,7);d(-1,-10,7,t+3);
-  M.paso('Medias placas',`Arriba por una cara. Abajo por ambas, para encerrar las cuñas, salvo donde llega la diagonal. 4 clavos en cada madero. Total según GOA: ${({3:5,4:8,5:11})[N]}.`,'[G:2-22] [G:2-24]');
-  const g=(x,a,b)=>[...pat(4,x,a,0,7,6),...pat(4,x,b,0,6,9)];xs.forEach((x,i)=>{const ex=i===0||i===N-1;if(!ex)M.placa('Media placa superior',x-7.5,x+7.5,t-20,H,g(x,t+5,t-11),{lados:[1],med:'15×30'});
-   if(i!==N-1)M.placa('Media placa inferior',x-7.5,x+7.5,0,30,g(x,5,23.5),{lados:[1],med:'15×30'});if(i!==0)M.placa('Media placa inferior',x-7.5,x+7.5,0,30,g(x,5,23.5),{lados:[-1],med:'15×30'})});
-  M.cota([-L-44,0,0],[-L-44,H,0],`${H} cm`);M.cota([-L,-12,8],[-L+S,-12,8],`${S} cm`);M.muro(-L-70,L+70,H,H+14,-70,70,'losa');return{}},
+  M.paso('Medias placas de abajo',`Por ambas caras, para encerrar las cuñas, salvo donde llega la diagonal. 4 clavos en cada madero. Total según GOA, con las de arriba: ${({3:5,4:8,5:11})[N]}.`,'[G:2-22] [G:2-24]');
+  xs.forEach((x,i)=>{ if(i!==N-1)M.placa('Media placa inferior',x-7.5,x+7.5,0,30,g(x,5,23.5),{lados:[1],med:'15×30'});if(i!==0)M.placa('Media placa inferior',x-7.5,x+7.5,0,30,g(x,5,23.5),{lados:[-1],med:'15×30'})});
+  revisa(M);M.cota([-L-44,0,0],[-L-44,H,0],`${H} cm`);M.cota([-L,-12,8],[-L+S,-12,8],`${S} cm`);M.muro(-L-70,L+70,H,H+14,-70,70,'losa');return{}},
  medir:v=>[['Altura libre (la menor de 3)',`${v.H} cm`,'[G:2-23]'],['Menos receptor, difusor y cuñas 2×4','− 25 cm','[G:2-23]'],['Transmisores',`${v.H-25} cm`,'cálculo'],['Receptor y difusor',`${(v.N-1)*v.S+60} cm`,'[G:2-23]']],
  mt:['Con 2 transmisores: receptor en 4 partes. Con 3: en 6 partes, postes en 1ª, 3ª y 5ª. [B4:54]'],uniones:['media','x5','x5-cab'],
  tabla:{c:'[B4:31] [G:2-22]',h:['4×4, altura','Por poste BRU','Por poste GOA'],f:[['2,40 m / 8 pies','3.200 kg','3.629 kg'],['3,40 m / 10 pies','2.000 kg','2.268 kg'],['3,60 m / 12 pies','1.400 kg','1.588 kg']]},
@@ -580,11 +598,12 @@ const SHORES=[
   const ys=dos?[t-60-60,15+60]:[(t+15)/2-30],lar=(n,y,al,k)=>{for(const s of[1,-1]){const q=s>0?h+5:-h-6.8,w=s>0?h+6.8:-h-6.8;M.pon({n,m:'Terciado 18 mm',med:`122×${al}`,L:null,p:rect(-61,61,y,y+al),a:q,b:q+1.8,f:'xy',g:[1,0],e:[0,0,s*50],ck:'placa',k:kz([...pat(k,-h,y+al/2,90,al-8,6),...pat(k,h,y+al/2,90,al-8,6)],w,s)})}},
    lad=(n,y,al,k)=>{for(const s of[1,-1]){const q=s>0?h+5:-h-6.8,w=s>0?h+6.8:-h-6.8;M.pon({n,m:'Terciado 18 mm',med:`122×${al}`,L:null,p:rect(-61,61,y,y+al),a:q,b:q+1.8,f:'zy',g:[1,0],e:[s*55,0,0],ck:'placa',k:kx([...pat(k,-h,y+al/2,90,al-8,6),...pat(k,h,y+al/2,90,al-8,6)],w,s)})}};
   P('Placas centrales de cada marco',`Placas de 61×122 cm, 11 clavos en cada extremo.${dos?' Sobre 9 pies (2,74 m) van dos juegos, a no más de 61 cm de arriba y de abajo.':''}`,'[G:2-38] [G:2-12]');for(const y of ys)lar('Placa central',y,61,11);
-  P('Difusores y cuñas','Difusores de 183 cm. Par de cuñas bajo cada poste.','[G:2-38]');for(const z of[h,-h]){M.caja('Difusor','4×4',-91,91,0,10,z-5,z+5,{e:[0,-40,0]});for(const x of[-h,h])M.cunas('2×4','xy',10,15,x-15,x+15,z-5,z+5,[-35,-10,0],[35,-10,0],{largoU:1})}
+  P('Difusores','Difusores de 183 cm, a nivel. Poner los dos marcos encima, a 122 cm por fuera.','[G:2-38]');for(const z of[h,-h])M.caja('Difusor','4×4',-91,91,0,10,z-5,z+5,{e:[0,-40,0]});
+  P('Cuñas','Par de cuñas de 2×4 bajo cada poste. Golpear las dos al mismo tiempo. Las placas que unen los marcos se clavan después de apretar.','[G:2-38] [G:2-5]');for(const z of[h,-h]){for(const x of[-h,h])M.cunas('2×4','xy',10,15,x-15,x+15,z-5,z+5,[-35,-10,0],[35,-10,0],{largoU:1})}
   P('Unir los marcos','Placas laterales de 61×122 cm, de abajo hacia arriba.','[G:2-38]');for(const y of[...ys].reverse())lad('Placa lateral',y,61,11);
   P('Placas de borde','Placas de 20×122 cm arriba y abajo, 5 clavos en cada extremo.','[G:2-38] [G:2-12]');lad('Placa de borde',t-22,20,5);lad('Placa de borde',33,20,5);
   P('Medias placas inferiores','A ambos lados de cada poste con el difusor.','[G:2-39]');for(const z of[h,-h])for(const x of[-h,h])M.placa('Media placa inferior',x-7.5,x+7.5,0,30,[...pat(4,x,5,0,7,6),...pat(4,x,23.5,0,6,8)],{z,med:'15×30'});
-  M.cota([-104,0,h],[-104,H,h],`${H} cm`);M.cota([-61,-10,h+16],[61,-10,h+16],'122 cm');M.muro(-120,120,H,H+14,-100,100,'losa');return{}},
+  revisa(M);M.cota([-104,0,h],[-104,H,h],`${H} cm`);M.cota([-61,-10,h+16],[61,-10,h+16],'122 cm');M.muro(-120,120,H,H+14,-100,100,'losa');return{}},
  medir:v=>[['Transmisores',`${v.H-25} cm`,'cálculo'],['Separación por fuera','122 × 122 cm','[G:2-39]'],['Juegos de placas centrales',v.H>274?'2':'1','[G:2-37]']],
  mt:['Altura máxima 17 pies (5,2 m); sobre 13 pies (3,96 m) lleva tres juegos. [G:2-39]','Existe una versión angosta de 2×4 pies, hasta 13 pies. [G:2-34]','Terciado de 16 o 18 mm; OSB solo en seco. [G:2-39]'],uniones:['plp','media'],ojo:['Este sistema solo aparece en GOA. Las medidas son conversiones desde pies y pulgadas.']},
 {id:'cuadriplicado',n:'Vertical cuadriplicado',g:'Verticales (pisos y cielos)',sub:'Cuatro 4×4 juntos bajo una viga',clase:'1',carga:'14.500 kg',cc:'[R7:17]',lam:['g54'],
@@ -598,9 +617,9 @@ const SHORES=[
    M.pon({n:'Placa de amarre',m:'Terciado 18 mm',med:`20×${y1-y0}`,L:null,p:rect(-10,10,y0,y1),a:s>0?10:-11.8,b:s>0?11.8:-10,f:'zy',g:[0,1],e:[s*65,0,0],ck:'placa',k:kx(rows.flatMap(y=>[...pat(5,-5,y,90,10,5),...pat(5,5,y,90,10,5)]),s>0?11.8:-11.8,s)})}
   M.paso('Receptor doble','Dos 4×4 de hasta 90 cm clavados juntos. Placas de 30×30 cm: 8 clavos en el receptor y 5 en los transmisores.','[R7:16]');
   for(const z of[-5,5])M.caja('Receptor','4×4',-45,45,t,H,z-5,z+5,{e:[0,35,Math.sign(z)*12]});M.placa('Placa superior',-15,15,t-20,H,[...pat(8,0,t+5,0,24,6),...pat(5,0,t-10,90,13,12)],{h:10,sep:65});
-  M.paso('Difusor doble y cuñas','Deslizar el difusor doble bajo la T. Dos pares de cuñas de 4×4.','[R7:16]');for(const z of[-5,5]){M.caja('Difusor','4×4',-45,45,0,10,z-5,z+5,{e:[0,-35,Math.sign(z)*12]});M.cunas('4×4','xy',10,20,-22.5,22.5,z-5,z+5,[-45,0,0],[45,0,0],{largoU:1})}
-  M.placa('Placa inferior',-15,15,0,45,[...pat(8,0,5,0,24,6),...pat(5,0,33,90,13,12)],{h:10,sep:65,med:'30×45'});
-  M.paso('Aplomar y apretar','Verificar plomo y que la carga quede centrada. El receptor va perpendicular a la viga.','[R7:16]');
+  M.paso('Difusor doble','Poner el apuntalamiento bajo la carga, con el receptor perpendicular a la viga y centrado. Deslizar el difusor doble por debajo.','[R7:16]');for(const z of[-5,5])M.caja('Difusor','4×4',-45,45,0,10,z-5,z+5,{e:[0,-35,Math.sign(z)*12]});
+  M.paso('Cuñas: apretar al final','Dos pares de cuñas de 4×4. Comprobar que esté a plomo y centrado, y apretar.','[R7:16]');for(const z of[-5,5]){M.cunas('4×4','xy',10,20,-22.5,22.5,z-5,z+5,[-45,0,0],[45,0,0],{largoU:1})}
+  M.paso('Cerrar con placas','Placas por ambos lados, para encerrar las cuñas: 8 clavos en el difusor y 5 en los transmisores.','[R7:16] [G:2-19]');M.placa('Placa inferior',-15,15,0,45,[...pat(8,0,5,0,24,6),...pat(5,0,33,90,13,12)],{h:10,sep:65,med:'30×45'});
   M.cota([-58,0,0],[-58,H,0],`${H} cm`);M.muro(-12,12,H,H+40,-110,110,'losa');return{}},
  medir:v=>[['Altura total',`${v.H} cm (máx. 330)`,'[R7:16]'],['Transmisores',`${v.H-30} cm (máx. 300)`,'[R7:16]']],mt:['Para alturas mayores a 3,30 m se usan maderos de 6×6. [R7:16]'],uniones:['t-full'],
  tabla:{c:'[R7:16]',h:['Altura','Resiste'],f:[['4,30 m','15.000 kg'],['4,90 m','12.000 kg'],['5,50 m','9.000 kg'],['6,00 m','7.500 kg']]},
@@ -653,21 +672,24 @@ const SHORES=[
  uso:'Para accesos anchos. Siempre lleva un transmisor intermedio. [R7:17]',
  pr:[{k:'W',n:'Ancho del vano',min:150,max:240,v:190,st:5,u:'cm'},{k:'H',n:'Alto del vano',min:190,max:240,v:210,st:5,u:'cm'}],
  hacer(M,v){const{W,H}=v,c=W/2,P=(a,b,d)=>M.paso(a,b,d);
-  P('Receptor',`Receptor de 4×4 de ${W-5} cm con un par de cuñas de 2×4 en un extremo.`,'[R7:18]');M.caja('Receptor','4×4',5,W,H-10,H,-5,5,{e:[0,35,0]});M.cunas('2×4','xz',0,5,-15,15,H-10,H,[-15,20,-35],[-15,20,35]);
+  P('Receptor',`Receptor de 4×4 de ${W-5} cm con un par de cuñas de 2×4 en un extremo. Estas cuñas van ahora porque sostienen el receptor.`,'[R7:18]');M.caja('Receptor','4×4',5,W,H-10,H,-5,5,{e:[0,35,0]});M.cunas('2×4','xz',0,5,-15,15,H-10,H,[-15,20,-35],[-15,20,35]);
   P('Difusor','Difusor con sus cuñas en el extremo opuesto.','[R7:18]');M.caja('Difusor','4×4',0,W-5,0,10,-5,5,{e:[0,-35,0]});M.cunas('2×4','xz',W-5,W,-15,15,0,10,[15,-20,-35],[15,-20,35]);
   P('Transmisor central primero','Instalar primero el del centro, para que el receptor no caiga si las cuñas se aflojan. Después los de los lados.','[R7:18]');
-  for(const[x,d]of[[c-5,0],[5,-1],[W-15,1]]){M.caja(d?'Transmisor':'Transmisor central','4×4',x,x+10,15,H-10,-5,5,{e:[d*35,0,0]});M.cunas('2×4','zy',10,15,-15,15,x,x+10,[d*35,-10,-35],[d*35,-10,35],{largoU:1})}
+  for(const[x,d]of[[c-5,0],[5,-1],[W-15,1]]){M.caja(d?'Transmisor':'Transmisor central','4×4',x,x+10,15,H-10,-5,5,{e:[d*35,0,0]})}
   P('Cuñas a 1 m','Cuña de 4×4 clavada por su lado recto a 1 m de altura. El central lleva una a cada lado.','[R7:18]');
   const cu=(x,s)=>M.pon({n:'Cuña de apoyo',m:'4×4',L:45,corte:'en diagonal',p:[[x,100],[x+s*10,100],[x,55]],a:-5,b:5,g:[0,1],e:[0,-25,0],k:kx(pat(3,0,88,90,10,4),x+s*7.5,s)});cu(15,1);cu(c-5,-1);cu(c+5,1);cu(W-15,-1);
-  P('Horizontales','Horizontal de 4×4 sobre las cuñas de cada paño, apretado con un par de cuñas de 2×4.','[R7:18]');
-  for(const[a,b]of[[15,c-5],[c+5,W-15]]){M.caja('Horizontal central','4×4',a+5,b,100,110,-5,5,{e:[0,30,0]});M.cunas('2×4','xz',a,a+5,-15,15,100,110,[0,30,-35],[0,30,35])}
+  P('Horizontales','Horizontal de 4×4 sobre las cuñas de cada paño. Dejar 5 cm para el par de cuñas que lo aprieta.','[R7:18]');
+  for(const[a,b]of[[15,c-5],[c+5,W-15]]){M.caja('Horizontal central','4×4',a+5,b,100,110,-5,5,{e:[0,30,0]})}
+  P('Apretar las cuñas','Un par de cuñas de 2×4 bajo cada transmisor y otro en cada horizontal. Después volver a apretar las del receptor y del difusor. Golpear las dos de cada par al mismo tiempo.','[R7:18] [G:2-51]');
+  for(const[x,d]of[[c-5,0],[5,-1],[W-15,1]])M.cunas('2×4','zy',10,15,-15,15,x,x+10,[d*35,-10,-35],[d*35,-10,35],{largoU:1});
+  for(const a of[15,c+5])M.cunas('2×4','xz',a,a+5,-15,15,100,110,[0,30,-35],[0,30,35]);
   P('Placas','Placas triangulares de 18 mm en la esquina sin cuñas y de 15×30 cm en el centro.','[R7:18] [R7:19]');
   M.placa('Placa triangular',0,0,0,0,[...pat(8,W-17,H-5,0,18,6),...pat(5,W-10,H-19,90,9,5)],{p:[[W-5,H],[W-35,H],[W-5,H-30]],med:'30×30 triangular'});M.placa('Media placa',c-7.5,c+7.5,H-30,H,[...pat(4,c,H-5,0,7,6),...pat(4,c,H-20,0,6,10)],{med:'15×30'});
   P('Confinar las cuñas','Bisagras de 2×4 de 60 a 90 cm en las esquinas con cuñas, con clavos de doble cabeza.','[R7:18] [R7:19]');
   for(const[x1,y1,x2,y2]of[[10,H-38,38,H-5],[10,48,42,5],[c,48,c-36,5],[c,48,c+36,5],[W-10,48,W-42,5]])M.liston('Bisagra','2×4',x1,y1,x2,y2,10,x1===c&&x2>c?-10:5,x1===c&&x2>c?-5:10,{ext:6,e:[0,0,x1===c&&x2>c?-50:50],k:kz([[x1,y1+1],[x1+(x2-x1)*.12,y1+(y2-y1)*.2],[x2-(x2-x1)*.14,y2+(y1-y2)*.08],[x2,y2+1]],x1===c&&x2>c?-10:10,x1===c&&x2>c?-1:1)});
   P('Diagonales superiores','Tirantes de 2×4 en X en la parte alta de cada paño.','[R7:18]');
   for(const[a,b]of[[10,c],[c,W-10]]){const y1=124,y2=H-44,f=a===10?0:0;M.liston('Tirante','2×4',a,y1,b,y2,10,5,10,{ext:3,e:[0,0,70],k:kz([...pat(3,a,y1,0,4,5),...pat(3,b,y2,0,4,5)],10,1)});M.liston('Tirante','2×4',a,y2,b,y1,10,-10,-5,{ext:3,e:[0,0,-70],k:kz([...pat(3,a,y2,0,4,5),...pat(3,b,y1,0,4,5)],-10,-1)})}
-  M.cota([0,-22,0],[W,-22,0],`Vano ${W} cm`);M.cota([-22,0,0],[-22,H,0],`Vano ${H} cm`);M.muro(-60,0,0,H+60,-25,0);M.muro(W,W+60,0,H+60,-25,0);M.muro(0,W,H,H+60,-25,0);return{}},
+  revisa(M);M.cota([0,-22,0],[W,-22,0],`Vano ${W} cm`);M.cota([-22,0,0],[-22,H,0],`Vano ${H} cm`);M.muro(-60,0,0,H+60,-25,0);M.muro(W,W+60,0,H+60,-25,0);M.muro(0,W,H,H+60,-25,0);return{}},
  medir:v=>[['Receptor y difusor',`${v.W-5} cm`,'[R7:18]'],['Transmisores (3)',`${v.H-25} cm`,'[R7:18]'],['Horizontales (2)',`${Math.round(v.W/2-25)} cm`,'[R7:18]']],mt:['Limpiar el área después de colocar un apuntalamiento temporal mecánico o neumático. [R7:18]'],uniones:['tri-l','media','vano-conf'],
  ojo:['**Difusor.** La lámina rotula "Difusor de 2×4 de 60 a 90 cm" [R7:19], pero el principio del mismo dibujo exige receptor, transmisores y difusor de igual sección. El modelo usa 4×4.']},
 {id:'horizontal',n:'Horizontal de pasillo',g:'Horizontales',sub:'Entre dos muros paralelos',clase:'3',carga:'Según el muro más sólido',cc:'[B4:56]',lam:['g122'],
@@ -680,13 +702,13 @@ const SHORES=[
   P('Difusor con cuñas de apoyo','Difusor de 4×4 contra el muro agrietado, con una cuña de 4×4 clavada bajo cada transmisor.','[B4:55] [B4:56]');
   M.caja('Difusor','4×4',0,10,0,H,-5,5,{e:[-35,0,0]});for(const y of ys){const l=Math.min(45,y);M.pon({n:'Cuña de apoyo',m:'4×4',L:45,corte:'en diagonal',p:[[10,y],[20,y],[10,y-l]],a:-5,b:5,g:[0,1],e:[-15,-20,0],k:kx(pat(3,0,y-9,90,8,4),17,1)})}
   P('Transmisores','Apoyarlos sobre los soportes y las cuñas, a nivel.','[B4:55]');for(const y of ys)M.caja('Transmisor','4×4',15,xr,y,y+10,-5,5);
-  P('Apretar','Par de cuñas de 2×4 entre el difusor y cada transmisor. Golpear al mismo tiempo.','[B4:55]');for(const y of ys)M.cunas('2×4','xz',10,15,-15,15,y,y+10,[-10,15,-35],[-10,15,35]);
   P('Placas del receptor','Placa de 30×15 cm × 18 mm en cada unión de transmisor y receptor: 4 clavos en cada madero.','[B4:56] [G:2-11]');for(const y of ys)M.placa('Media placa',W-30,W,y-2.5,y+12.5,[...pat(4,W-5,y+5,0,6,7),...pat(4,W-20,y+5,0,10,6)],{lados:[1],med:'30×15'});
+  P('Cuñas: apretar al final','Par de cuñas de 2×4 entre el difusor y cada transmisor. Golpear las dos al mismo tiempo, hasta que los transmisores queden firmes.','[B4:55]');for(const y of ys)M.cunas('2×4','xz',10,15,-15,15,y,y+10,[-10,15,-35],[-10,15,35]);
   P('Soportes angulares','Soporte o bisagra de 2×4 × 46 cm en el lado de las cuñas, para que no se suelten.','[B4:56]');
   for(const y of ys){M.liston('Soporte angular','2×4',5,y+40,33,y+5,10,5,10,{L:46,e:[0,0,45],k:kz([[5,y+38],[9,y+33],[26,y+12],[32,y+5]],10,1)})}
   P('Diagonales','Diagonales de 2×4 en X. No van si se debe circular por el pasillo.','[B4:56] [G:3-26]');
   const a=ys[0]+5,b=ys[2]+5;M.liston('Diagonal','2×4',5,a,xr+5,b,10,-10,-5,{ext:6,e:[0,0,-70],k:kz([...pat(3,5,a,0,5,5),...pat(3,xr+5,b,0,5,5)],-10,-1)});M.liston('Diagonal','2×4',5,b,xr+5,a,10,-15,-10,{ext:6,e:[0,0,-95],k:kz([...pat(3,5,b,0,5,5),...pat(3,xr+5,a,0,5,5)],-15,-1)});
-  M.cota([0,H+10,0],[W,H+10,0],`${W} cm`);M.cota([15,ys[1]+18,12],[xr,ys[1]+18,12],`${W-25} cm`);M.muro(-25,0,0,H+50,-80,80);M.muro(W,W+25,0,H+50,-80,80);return{}},
+  revisa(M);M.cota([0,H+10,0],[W,H+10,0],`${W} cm`);M.cota([15,ys[1]+18,12],[xr,ys[1]+18,12],`${W-25} cm`);M.muro(-25,0,0,H+50,-80,80);M.muro(W,W+25,0,H+50,-80,80);return{}},
  medir:v=>[['Distancia entre muros',`${v.W} cm`,'[B4:55]'],['Menos receptor','− 10 cm','[B4:55]'],['Menos difusor','− 10 cm','[B4:55]'],['Menos cuñas 2×4','− 5 cm','[B4:55]'],['Transmisor',`${v.W-25} cm`,'cálculo']],
  mt:['Largo máximo: 10 pies (3,05 m) en 4×4 y 16 pies (4,9 m) en 6×6. [G:3-28]','Separación entre transmisores: máximo 4 pies (1,2 m). [G:3-28]','Si hay que pasar, usar dos transmisores en vez de tres. [G:3-26]'],uniones:['media','x3'],
  ojo:['**Soporte del receptor.** BRU: 36 cm con 5 clavos [B4:56]. Si el transmisor de abajo queda a menos de 36 cm del piso, el soporte se corta a la altura disponible.','**Diagonales.** En el modelo las dos van por atrás para dejar a la vista las cuñas. GOA las pone en caras opuestas [G:3-26].']},
@@ -751,7 +773,7 @@ const FICHAS=[
 {"m":"apuntalar","id":"principio","t":"Principio del doble embudo","g":"receptor transmisor difusor piezas nombres","r":"El receptor junta la carga, el transmisor la lleva y el difusor la reparte. [B4:28]","b":[["-","**Receptor:** cabezal, placa colectora, placa de pared. [B4:28]"],["-","**Transmisor:** poste, puntal. [B4:28]"],["-","**Difusor:** base, placa de suelo. [B4:28]"],["-","**Soporte:** placa de freno, refuerzo. [B4:28]"],["-","**Placas:** uniones de terciado de 18 mm. [B4:28] [B4:36]"],["-","**Diagonales y largueros:** evitan el pandeo. [B4:28]"],["!","El apuntalamiento sostiene, no levanta. Forzar la estructura a su posición original puede provocar otro colapso. [B4:27]"],["-","Resistencia lateral: 2% de la carga vertical como mínimo y 10% si se esperan réplicas. [B4:28]"],["-","Mejor más puntales de los necesarios que menos. [B4:27]"],["-","Revisar el sistema cada 12 horas y después de cada réplica. [G:2-5]"]]},
 {"m":"apuntalar","id":"medir","t":"Cómo medir y pedir madera","g":"matriz anotacion corte huincha medidas","r":"Medida escrita, no hablada. La medida va en la muralla, en la hoja y en el madero. [B4:31] [B4:33]","b":[["1","Medir en al menos 3 puntos y usar la menor. [B4:54]"],["1","Marcar las medidas en la muralla o el piso. [B4:31]"],["1","Un ayudante dibuja el sistema y anota en la hoja que va al punto de corte. [B4:31]"],["1","Anotar en orden: ubicación, cantidad, tamaño, largo en centímetros y cortes. [B4:31]"],["1","El cortador escribe en cada madero su medida y ubicación. [B4:33]"],["=","Ubicación | Cantidad | Tamaño | Largo | Corte"],["=","Puerta | 2 | 4×4 | 186 | 45°"],["=","Puerta | 2 | 2×4 | 30 |"],["=","Ventana | 6 | 30×30 | |"],["p","Ejemplo de la matriz del manual. [B4:33]"],["+","Qué descontar"],["-","Vertical: altura menos receptor, difusor y cuñas. [B4:54]"],["-","Horizontal: distancia entre muros menos receptor, difusor y cuñas. [B4:55]"],["-","Inclinado: altura menos difusor, y luego por 1,41 (45°) o 1,15 (60°). [B4:41]"],["-","Vano: ancho menos las cuñas. [B4:49]"],["+","Trucos para el inclinado"],["-","A 45°, la distancia horizontal y la vertical son iguales. [B4:38]"],["-","Corte de retorno de 2 pulgadas al lado contrario, para dar superficie de apoyo. [B4:36]"],["~","**Corte de retorno:** BRU dibuja 2 pulgadas [B4:36] y en el aéreo 38 mm [B4:46]; GOA usa 1½ pulgadas, 38 mm [G:3-16]."],["@","inclinado"],["@","losa"]]},
 {"m":"apuntalar","id":"clavos","t":"Clavos","g":"tamaño doble cabeza placa 16d 8d martillo tornillo","r":"El largo del clavo es media pulgada menor que la suma de los dos maderos. Usar doble cabeza, para poder reajustar y desarmar. [B4:35]","b":[["=","Unión | Doble cabeza | Normal"],["=","Placa de 18 mm | 2,5\" | 3\""],["=","2×4, 2×6 y cuñas | 4\" | 5\""],["p","Medidas de RUPEC. [R7:10]"],["!","Ni más ni menos clavos que el patrón: los dos errores debilitan el sistema. [B4:35]"],["-","Adentro de la estructura: martillo neumático o tornillos turbo screw del mismo largo, para no golpear. [R7:9] [R7:10]"],["-","Entrar con los clavos ya puestos en las piezas. [R7:2]"],["+","Patrones"],["=","Pieza | Clavos"],["=","Soporte 2×4 de 30 cm | 8"],["=","Soporte 2×4 de 46 cm | 11"],["=","Soporte 2×4 de 61 cm | 14"],["=","Soporte 2×4 de 75 cm | 17"],["=","Placa 30×30 | 8 y 5"],["=","Media placa 30×15 | 4 y 4"],["=","Placa doble 30×60 | 14, 5 y 5"],["=","2×4 a poste | 3"],["=","2×6 a poste | 5"],["p","Cada patrón está dibujado en la pestaña \"Clavos\" de su apuntalamiento. [B4:30] [B4:36] [B4:45] [G:2-11]"],["~","**Tamaño de clavo:** BRU, doble cabeza 16d en cuñas [B4:34] y clavos de 4\" en la base canal [B4:37]. RUPEC, 2,5\" en placas y 4\" en maderos [R7:10]. GOA, 8d (2,5\") en placas y 16d (3,25\") en maderos de 2 pulgadas [G:2-10]."]]},
-{"m":"apuntalar","id":"cunas","t":"Cuñas","g":"encaje 2x4 4x4 golpear","r":"Las dos caras inclinadas en contacto completo. Se golpean al mismo tiempo. [B4:34] [B4:54]","b":[["-","**Encaje completo:** la mejor transmisión de fuerza. [B4:34]"],["-","**Alineado:** buena, si sobra al menos 1 pulgada por lado. [B4:34]"],["-","**Desalineado:** débil. Cambiarlas. [B4:34]"],["-","Cuña de 4×4: 45 cm. Cuña de 2×4: 30 cm. [B4:32]"],["-","Cuando el sistema toma carga, encerrar las cuñas con placa o soporte. [B4:37]"]]},
+{"m":"apuntalar","id":"cunas","t":"Cuñas","g":"encaje 2x4 4x4 golpear","r":"Las dos caras inclinadas en contacto completo. Se golpean al mismo tiempo. [B4:34] [B4:54]","b":[["-","**Van al final:** primero se arma y se ubica el sistema, después las cuñas lo aprietan contra la estructura. [B4:42] [B4:44]"],["-","Después de apretarlas solo va lo que las encierra y los refuerzos que se clavan con el sistema ya firme. [B4:37] [G:2-5]"],["-","En puertas y ventanas, las del receptor y el difusor van antes, porque los sostienen. Se vuelven a apretar al final. [B4:49] [B4:50]"],["-","**Encaje completo:** la mejor transmisión de fuerza. [B4:34]"],["-","**Alineado:** buena, si sobra al menos 1 pulgada por lado. [B4:34]"],["-","**Desalineado:** débil. Cambiarlas. [B4:34]"],["-","Cuña de 4×4: 45 cm. Cuña de 2×4: 30 cm. [B4:32]"],["-","Cuando el sistema toma carga, encerrar las cuñas con placa o soporte. [B4:37]"]]},
 {"m":"apuntalar","id":"tiempos","t":"Cuánto demora cada uno","g":"minutos fabricar instalar equipo","r":"Tiempos de referencia de RUPEC. Prefabricar afuera reduce mucho la exposición. [R7:2]","b":[["=","Prefabricado | Fabricar | Instalar"],["=","T | 5–8 min | 6 s"],["=","Doble (impreso \"doble Y\") | 8–10 min | 90 s"],["=","Vertical de 2 | 8–10 min | 90 s"],["=","Vertical de 3 | 10–12 min | 5 min"],["=","Inclinado sólido | 20 min | 12–15 min"],["=","Inclinado aéreo | 10 min | 5 min"],["=","Ventana prefabricada | 5–8 min | 1 min"],["+","Armado en el lugar"],["=","Tipo | Minutos"],["=","Vertical de 2 | 10–12"],["=","Vertical de 3 | 12–15"],["=","Cubo | 25–30"],["=","Caja 4×4 de 90 cm | 5–8"],["=","Caja 4×4 de 180 cm | 10–16"],["=","Ventana | 8–10"],["=","Puerta | 10–14"],["=","Piso inclinado | 20–25"]]},
 {"m":"apuntalar","id":"equipo-apuntalar","t":"Organizar el equipo de apuntalamiento","g":"jefe medidor cortador trazador puestos","r":"Dos grupos: el que mide y arma, y el que corta. [R7:12]","b":[["-","**Armado:** jefe, medidor y apuntaladores. [R7:12]"],["-","**Corte:** jefe de corte, trazador, cortador y encargado de herramientas. [R7:12]"],["-","Entrar con el mayor trabajo hecho: clavos presentados y placas puestas. [R7:2]"],["-","Zona de corte ordenada, cerca del punto y con vista hacia él. [R7:8]"]]},
 {"m":"mando","id":"senales","t":"Señales de silencio y evacuación","g":"pito bocina pitazo evacuar alarma replica","r":"Tres señales cortas repetidas: evacuar. Las puede dar cualquiera que vea peligro. [B2:32] [B2:44]","b":[["=","Señal | Significa"],["=","3 cortas de 1 s, repetidas | EVACUAR"],["=","1 larga de 3 s | ALTO y silencio"],["=","1 larga de 3 s + 1 corta de 1 s | Reanudar"],["p","Señales de trabajo. [B2:32]"],["-","Evacuar: salir todos, pasar lista afuera y revisar toda la estructura antes de volver a entrar. [B2:43]"],["-","En búsqueda, el pitazo de reanudar lo da solo el jefe de grupo. [B2:44]"],["~","**Reanudar:** en búsqueda física el manual lo llama \"2 pitazos seguidos\" [B2:44] [B2:46]. Es la misma señal, 1 larga y 1 corta. Acordarla en la charla previa para que no se confunda."]]},

@@ -93,6 +93,9 @@ Cada patrón está dibujado en la pestaña "Clavos" de su apuntalamiento. [B4:30
 ~ **Tamaño de clavo:** BRU, doble cabeza 16d en cuñas [B4:34] y clavos de 4" en la base canal [B4:37]. RUPEC, 2,5" en placas y 4" en maderos [R7:10]. GOA, 8d (2,5") en placas y 16d (3,25") en maderos de 2 pulgadas [G:2-10].
 ## cunas|Cuñas|encaje 2x4 4x4 golpear
 > Las dos caras inclinadas en contacto completo. Se golpean al mismo tiempo. [B4:34] [B4:54]
+- **Van al final:** primero se arma y se ubica el sistema, después las cuñas lo aprietan contra la estructura. [B4:42] [B4:44]
+- Después de apretarlas solo va lo que las encierra y los refuerzos que se clavan con el sistema ya firme. [B4:37] [G:2-5]
+- En puertas y ventanas, las del receptor y el difusor van antes, porque los sostienen. Se vuelven a apretar al final. [B4:49] [B4:50]
 - **Encaje completo:** la mejor transmisión de fuerza. [B4:34]
 - **Alineado:** buena, si sobra al menos 1 pulgada por lado. [B4:34]
 - **Desalineado:** débil. Cambiarlas. [B4:34]
