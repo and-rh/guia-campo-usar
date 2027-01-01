@@ -28,6 +28,7 @@
 > Largo × ancho × espesor × densidad del material. RUPEC pide multiplicar el resultado por 2 como margen de seguridad. [R7:3] [R7:6]
 @ peso
 - Ejemplo: muro de ladrillo de 3 × 2 × 0,20 m × 1.800 = 2.160 kg. [R7:5]
+- Si es redondo o irregular, medir por lo más ancho y calcularlo como rectángulo. [R7:5]
 - Si falta un pedazo, descontarlo solo cuando supera el 20% del total. [R7:5]
 = Material | kg por m³
 = Hormigón armado | 2.500
@@ -44,6 +45,7 @@
 La tabla es de RUPEC. [R7:3]
 - Losa de 15 cm: 300 a 330 kg por m². Estructura liviana de madera: 30 a 50 kg por m². Viga de acero doble T de 200 mm: 27 kg por metro. [B5:8]
 ~ **Hormigón armado:** BRU 2.200 a 2.400 kg/m³ [B5:8], RUPEC 2.500 [R7:3]. **Tierra:** BRU 1.470 [B5:8], RUPEC 2.000 [R7:3]. **Madera:** BRU 750 [B5:8], RUPEC según especie [R7:3]. Para no quedar corto, usar el valor mayor.
+~ **Escombros de hormigón o ladrillo:** el material de RUPEC dice 49 kg por m², sin decir de qué alto [RM:28]. GOA dice lo mismo, pero por cada pulgada de alto, 2,5 cm [G:1-32]. La calculadora usa GOA.
 ## cajas|Cajas de soporte|entarimado cribbing cuartones
 > Sostienen la carga mientras sube y después. La carga baja en línea recta, de cruce en cruce, por madera sólida. [B5:9]
 Ver el modelo 3D "Caja de maderos" para el armado. [B5:9]
