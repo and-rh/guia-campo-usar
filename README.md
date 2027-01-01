@@ -21,7 +21,7 @@ Los manuales originales no están en este repositorio. Sus derechos son de sus a
 
 ## Carpetas
 
-- En la raíz: la página lista para publicar (`index.html`, `sw.js`, íconos). No la edites a mano, se genera desde `fuente/`.
+- En la raíz y en `docs/`, iguales: la página lista para publicar (`index.html`, `sw.js`, íconos). Así funciona con cualquiera de las dos opciones de GitHub Pages. No la edites a mano, se genera desde `fuente/`.
 - `fuente/`: los textos (`cont/`), los modelos 3D (`shores.js`) y los marcajes (`marcas.js`).
 
 Para actualizar la página después de un cambio, con Node.js instalado:
