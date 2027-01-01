@@ -1,6 +1,7 @@
 # cierre|Desarmar y cargar equipo|Orden de retiro, cierre de la misión y listas de equipo
 ## desarme|Desarmar con seguridad|retirar sacar ultimo soporte orden inverso
 > Orden exactamente inverso al de instalación. [B6:1] [R8:1]
+% inverso|Lo último que se puso sale primero. [B6:1] [R8:1]
 1. Retirar todas las herramientas pequeñas. [B6:1] [R8:1]
 2. Quitar los sistemas en orden inverso. [B6:1] [R8:1]
 3. Último soporte: solo los dos rescatistas que trabajan. Nadie más en el área. [B6:1] [R8:1]
@@ -42,4 +43,5 @@
 = 4×4 | 10 × 10 cm
 = 6×6 | 15 × 15 cm
 Redondeo de 2,54 cm por pulgada. La madera cepillada mide menos: un 4×4 suele quedar cerca de 9 × 9 cm. Los manuales no dan una tabla con esas medidas. [RM:27]
+% maderas|Los cuatro tamaños a la misma escala, en centímetros. [RM:27]
 - 1 litro de agua pesa 1 kg. [RM:25]

@@ -6,6 +6,7 @@
 = 1 larga de 3 s | ALTO y silencio
 = 1 larga de 3 s + 1 corta de 1 s | Reanudar
 Señales de trabajo. [B2:32]
+% pitazos|Cada barra es un pitazo. La larga dura tres veces más que la corta. [B2:32]
 - Evacuar: salir todos, pasar lista afuera y revisar toda la estructura antes de volver a entrar. [B2:43]
 - En búsqueda, el pitazo de reanudar lo da solo el jefe de grupo. [B2:44]
 ~ **Reanudar:** en búsqueda física el manual lo llama "2 pitazos seguidos" [B2:44] [B2:46]. Es la misma señal, 1 larga y 1 corta. Acordarla en la charla previa para que no se confunda.
@@ -23,6 +24,7 @@ Señales de trabajo. [B2:32]
 ! En espacios confinados, el manual señala que 6 de cada 10 muertes son de quienes intentan rescatar. [B4:26]
 ## riesgos|Riesgos en la estructura|sobre cabeza superficie subterraneo shaft hazmat vibracion
 > Mirar arriba, abajo, alrededor y debajo antes de avanzar. [B4:3]
+% riesgos4|Los cuatro lugares que hay que mirar. [B4:3] [B4:4]
 - **Arriba:** cables con energía, hormigón colgando de fierros, ladrillos y muros sueltos, cargas de grúa. [B4:3]
 - **Superficie:** vidrio, clavos, filos, líquidos, hoyos. [B4:3]
 - **Subterráneo:** gas, químicos, inundación, caída desde la superficie. [B4:3]
@@ -32,6 +34,7 @@ Señales de trabajo. [B2:32]
 ## mando-sci|Mando del incidente|sci comandante pai staff transferencia alcance control
 > Un solo Comandante. El primero que llega con capacidad operativa asume, hasta transferir el mando. [B2:9] [B2:11]
 - **Ocho funciones:** mando, planificación, operaciones, logística, administración y finanzas, seguridad, información pública y enlace. [B2:9]
+% org|Las ocho funciones del mando. [B2:9]
 - **Instalaciones básicas:** puesto de comando, área de espera y base. [B2:11]
 + Plan de acción (PAI)
 - Objetivos, estrategias, recursos y organización para cada período operacional. [B2:10]

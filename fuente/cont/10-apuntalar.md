@@ -6,6 +6,7 @@
 = 2 | Vertical y movimiento horizontal en la línea de los transmisores
 = 3 | Vertical y movimiento horizontal en todas las direcciones
 Definiciones iguales en BRU y RUPEC. [B4:39] [R7:9]
+% clases|Las tres clases. Las flechas azules son los movimientos que resiste. [B4:39] [R7:9]
 + Según el problema
 - Muro que se va hacia afuera, pie despejado: inclinado sólido. [B4:43]
 - Muro con escombros al pie: inclinado aéreo, provisorio. [B4:46]
@@ -24,6 +25,7 @@ Definiciones iguales en BRU y RUPEC. [B4:39] [R7:9]
 - Ver si el piso de apoyo resiste, sobre todo si es una losa. [R7:8]
 - Apuntalar desde afuera hacia adentro, en orden. Solo lo necesario para llegar a la víctima. [R7:8]
 - Lugar de armado a 1,5 veces la altura de la estructura. [R7:8]
+% lugar-armado|Se arma lejos de la caída. [R7:8]
 - Evitar golpes y movimientos bruscos. Confirmar toda información verbal. [R7:8]
 + Pisos sanos que hacen falta debajo
 = Estructura | Pisos sanos por cada piso dañado
@@ -32,10 +34,12 @@ Definiciones iguales en BRU y RUPEC. [B4:39] [R7:9]
 = Hormigón | 2
 = Hormigón prefabricado | Apuntalar hasta el suelo
 Valores de RUPEC. Sumar siempre el peso de los escombros. [R7:7]
+% pisos-sanos|Ejemplo en hormigón: dos pisos sanos bajo el dañado, con los postes uno bajo otro. [R7:7]
 ~ **Pisos de hormigón:** BRU y RUPEC piden 2 sanos [B4:29] [R7:7]. GOA 2022 pide 3 [G:2-3]. Confirmar con el especialista estructural.
 ~ **Pisos de acero:** BRU dice que un marco de acero sin daño soporta uno dañado [B4:29]; RUPEC [R7:7] y GOA [G:2-3] dicen que son 2.
 ## principio|Principio del doble embudo|receptor transmisor difusor piezas nombres
 > El receptor junta la carga, el transmisor la lleva y el difusor la reparte. [B4:28]
+% embudo|La carga se junta arriba, baja por el poste y se reparte abajo. [B4:28]
 - **Receptor:** cabezal, placa colectora, placa de pared. [B4:28]
 - **Transmisor:** poste, puntal. [B4:28]
 - **Difusor:** base, placa de suelo. [B4:28]
@@ -49,6 +53,7 @@ Valores de RUPEC. Sumar siempre el peso de los escombros. [R7:7]
 ## medir|Cómo medir y pedir madera|matriz anotacion corte huincha medidas
 > Medida escrita, no hablada. La medida va en la muralla, en la hoja y en el madero. [B4:31] [B4:33]
 1. Medir en al menos 3 puntos y usar la menor. [B4:54]
+% medir3|Ejemplo con tres medidas. [B4:54]
 2. Marcar las medidas en la muralla o el piso. [B4:31]
 3. Un ayudante dibuja el sistema y anota en la hoja que va al punto de corte. [B4:31]
 4. Anotar en orden: ubicación, cantidad, tamaño, largo en centímetros y cortes. [B4:31]
@@ -71,6 +76,7 @@ Ejemplo de la matriz del manual. [B4:33]
 @ losa
 ## clavos|Clavos|tamaño doble cabeza placa 16d 8d martillo tornillo
 > El largo del clavo es media pulgada menor que la suma de los dos maderos. Usar doble cabeza, para poder reajustar y desarmar. [B4:35]
+% largo-clavo|Ejemplo: dos maderos de 2 pulgadas suman 4. El clavo es de 3½. [B4:35]
 = Unión | Doble cabeza | Normal
 = Placa de 18 mm | 2,5" | 3"
 = 2×4, 2×6 y cuñas | 4" | 5"
@@ -99,6 +105,7 @@ Cada patrón está dibujado en la pestaña "Clavos" de su apuntalamiento. [B4:30
 - **Encaje completo:** la mejor transmisión de fuerza. [B4:34]
 - **Alineado:** buena, si sobra al menos 1 pulgada por lado. [B4:34]
 - **Desalineado:** débil. Cambiarlas. [B4:34]
+% encaje-cunas|Mirar las cuñas de costado. [B4:34]
 - Cuña de 4×4: 45 cm. Cuña de 2×4: 30 cm. [B4:32]
 - Cuando el sistema toma carga, encerrar las cuñas con placa o soporte. [B4:37]
 ## tiempos|Cuánto demora cada uno|minutos fabricar instalar equipo
@@ -125,5 +132,6 @@ Cada patrón está dibujado en la pestaña "Clavos" de su apuntalamiento. [B4:30
 > Dos grupos: el que mide y arma, y el que corta. [R7:12]
 - **Armado:** jefe, medidor y apuntaladores. [R7:12]
 - **Corte:** jefe de corte, trazador, cortador y encargado de herramientas. [R7:12]
+% equipo-ap|La medida pasa de mano en mano, siempre por escrito. [B4:31] [R7:12]
 - Entrar con el mayor trabajo hecho: clavos presentados y placas puestas. [R7:2]
 - Zona de corte ordenada, cerca del punto y con vista hacia él. [R7:8]

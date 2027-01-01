@@ -25,9 +25,11 @@ Usos según BRU. [B3:6] [B3:7] [B3:8] [B3:9]
 ## traccion|Sistemas de tracción|polea z 3:1 4:1 caballo ventaja mecanica
 > 3:1 en la misma cuerda. 4:1 con cuerda aparte, para líneas ya tensas. [B3:16] [B3:17]
 + Tracción en Z, 3:1
+% z31|En verde, la cuerda. En rojo, los prusik. [B3:16]
 - 2 poleas simples, 2 prusik o bloqueadores, 3 mosquetones, 1 cuerda estática y 2 cintas. [B3:16]
 - Ahorra material y anclajes. No sirve en una cuerda que ya está tensa. [B3:16]
 + A caballo, 4:1
+% c41|En verde, la cuerda ya tensa. En azul, la cuerda de tracción. [B3:17]
 - 2 poleas simples, 1 cordín, 4 mosquetones, 1 ocho de rescate, 2 cuerdas estáticas y 2 cintas. [B3:17]
 - Se conecta con un prusik a la cuerda de vida. Pide más anclajes. [B3:17]
 - La ventaja real es menor que la teórica, por el roce. Tirar todos al mismo tiempo. [B3:15]
@@ -40,6 +42,7 @@ Usos según BRU. [B3:6] [B3:7] [B3:8] [B3:9]
 = Pluma de escala | Entre 45° y 70°
 Límites del manual. [B3:10] [B3:11] [B3:12]
 + Pluma de escala
+% pluma|La pluma vista de costado. [B3:12]
 - Base fija con estacas y cintas. [B3:12]
 - Ventaja mecánica 4:1. [B3:12]
 - Cada línea con su propio anclaje y su prusik de seguridad. [B3:12]
@@ -53,6 +56,7 @@ Límites del manual. [B3:10] [B3:11] [B3:12]
 = Rojo | 6 m
 = Negro | 7,5 m
 Código de colores. [B3:18]
+% cintas5|Los colores y su largo. [B3:18]
 + Arnés pélvico, cinta de 6 m
 1. Punto medio en la parte baja de la espalda y puntas al frente. [B3:19]
 2. Nudo cirujano al frente. [B3:19]
@@ -71,12 +75,15 @@ Código de colores. [B3:18]
 1. Inmovilizar cuello y columna si hay sospecha. Férula rígida en huesos largos. [B3:30] [B3:31]
 2. **Arnés de cintura:** cinta por debajo, entre las piernas y alrededor de la pelvis, a la camilla con ballestrinque. Evita que baje. [B3:31]
 3. **Arnés de pecho:** centro de la cinta en el pecho, por detrás cruzando en X, y a la camilla con ballestrinque. Evita que suba. No apretar: debe respirar. [B3:32] [B3:33]
+% camilla1|En rojo el arnés de cintura y en azul el de pecho. [B3:31] [B3:32] [B3:33]
 4. **Amarre en zigzag** de lado a lado, con las cintas por dentro. [B3:34]
+% camilla2|El zigzag va encima de los dos arneses. [B3:34] [B3:29]
 5. Revisar que no apriete pecho ni muslos y que se pueda ver y atender. [B3:34] [B3:30]
 - Izaje vertical: cruces cada 30 cm y una vuelta horizontal en cada cruce. [B3:29]
 - No confiar en las correas de fábrica para trabajo con cuerdas. [B3:30]
 ## camillaje|Camillaje entre escombros|traslado relevo posta replica arrastre
 > Cabeza hacia donde se avanza, relevos en posta y un vigía mirando la estructura. [B3:25]
+% relevo|La camilla vista desde arriba. [B3:25]
 - Los que quedan libres pasan adelante a recibir la camilla. Mínimo 4 en camilla metálica. [B3:25] [B3:23]
 - Un encargado define la ruta: la más segura, no siempre la más corta. [B3:26]
 ! Réplica: dejar la camilla donde está y cada uno a zona segura. [B3:26]
@@ -104,5 +111,6 @@ Valores de diseño. [G:6-32]
 = 45° | 141%
 = 30° | 100%
 Respecto de un ramal vertical. [G:7-23]
+% eslinga-ang|La misma eslinga en cuatro ángulos. [G:7-23]
 - Estimación rápida: diámetro en pulgadas al cuadrado × factor = toneladas cortas. Cable 9, grillete de carbono 8,5, cadena 24. [G:7-22]
 ! Regla para estimar, no reemplaza la etiqueta del fabricante. Sin etiqueta, no se usa. [G:7-22]

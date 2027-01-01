@@ -2,6 +2,7 @@
 ## aplastamiento|Aplastamiento: antes de liberar|sindrome crush suero fisiologico atrapado extremidad
 > Atrapada más de 2 horas: NO liberar sin que personal médico la estabilice. [R2:8]
 ! El tratamiento empieza antes de levantar la carga. Al soltar, las toxinas pasan a la sangre y la víctima puede agravarse de inmediato y morir. [R2:8]
+% suero-antes|El orden que no se cambia. [R2:6] [R2:8]
 + Sospechar si
 - Más de 2 horas atrapada, sobre todo más de 4. [R2:6]
 - Pierna en cualquier parte, brazo, o inmóvil en un espacio reducido. [R2:6]
@@ -21,6 +22,7 @@ Esquema del manual, para uso del personal médico. Sin contraindicación, puede 
 ~ **Cuándo pedir apoyo médico:** BRU lo pide desde 5 minutos atrapada [B5:8]; RUPEC fija el riesgo desde 2 horas [R2:6]. Llamar temprano cumple con ambos.
 ## evaluacion|Evaluación XABCDE y SAMPLE|hemorragia torniquete via aerea signos vitales
 > Guantes, antiparras y mascarilla antes de tocar a la víctima. [R2:3]
+% abc|El orden, de arriba hacia abajo. [R2:3]
 1. **X:** hemorragia que mata. Detenerla. [R2:3]
 2. **A:** vía aérea, con control del cuello. [R2:3]
 3. **B:** ventilación. [R2:3]
@@ -48,10 +50,12 @@ Escala del manual. [R2:9]
 = Verde | Lesión menor, camina
 = Negro | Sin ABC después de abrir la vía aérea
 Categorías. [R2:5]
+% start|Los cuatro colores. [R2:5]
 ## extraer|Cuánto hacer adentro|collar tabla movimiento en bloque
 > Adentro solo lo básico. Lo avanzado, afuera. [B3:22] [B3:23]
 - Adentro: collar cervical, tabla larga, férulas y control de hemorragias. [B3:23]
 - Mover en bloque, con el cuerpo alineado y collar puesto. [B3:24]
+% bloque|Vista desde arriba. [B3:24]
 - Sin riesgo de aplastamiento: sacar rápido y seguro. [R2:6]
 - Otras técnicas las deciden el jefe de grupo y el encargado médico. [B3:24]
 ## hablar|Hablar con la víctima|psicologia contacto calma nexo niños

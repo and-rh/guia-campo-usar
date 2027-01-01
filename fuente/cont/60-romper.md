@@ -12,10 +12,12 @@
 = Muro | Triángulo, punta arriba | 1 m
 = Losa | Cuadrado | 1 m
 Medidas del trazado. [R4:4] [R4:5] [R4:8]
+% trazado|El trazado con el orificio de búsqueda al centro. [R4:4]
 - Usar respirador de partículas: el polvo tiene sílice. [R4:19]
 ~ **Triángulo:** el texto dice 1 m por lado [R4:5]. La figura agrega "altura final 1,4 m" [R4:4], que no calza con un triángulo de 1 m por lado (altura 87 cm).
 ## herramientas-romper|Qué herramienta usar|rotomartillo demoledor rompe concreto motoamoladora espada
 > Según dirección de trabajo y material. [R4:2]
+% herr-dir|Hacia dónde trabaja cada herramienta. [R4:2]
 = Herramienta | Peso | Uso
 = Rotomartillo | 6 kg | Perforar en cualquier dirección
 = Demoledor | 12 kg | Hacia el muro
@@ -27,7 +29,9 @@ Pesos aproximados. [R4:2] [R4:3]
 > Empezar por el vértice de arriba y alternar lados. La enfierradura se corta al final. [R4:5] [R4:6]
 1. Trazar el triángulo de 1 m con el orificio al centro. [R4:5]
 2. Perforar desde arriba, alternando lados: 3 cm de profundidad, cada 10 a 12 cm. [R4:5]
+% canal|El número es el orden de las perforaciones. [R4:5]
 3. Con el demoledor inclinado, casi paralelo al muro, unir las perforaciones en una canal. [R4:5]
+% canal-corte|El muro cortado, visto de costado. [R4:5] [R4:6]
 4. Profundizar la canal con el rotomartillo. [R4:6]
 5. Sacar los trozos sueltos a mano. En albañilería caen muchos. [R4:6]
 6. Cortar la enfierradura. [R4:6]
@@ -35,6 +39,7 @@ Pesos aproximados. [R4:2] [R4:3]
 - Solo con demoledor: partir en la punta, un lado, el otro y al final la base. Un combo ayuda a soltar el hormigón. [R4:6] [R4:7]
 ## romper-losa|Romper una losa|rompe concreto piso cuadrado
 > Cuadrado de 1 m. No cortar la enfierradura hasta romper todo el hormigón. [R4:8] [R4:9]
+% cuadrado5|Las dos formas de romper, vistas desde arriba. [R4:8] [R4:9]
 + Con rotomartillo
 1. Trazar el cuadrado con el orificio al centro. [R4:8]
 2. Perforar a ambos lados de cada línea: 3 cm de profundidad, cada 10 a 12 cm. [R4:8]
@@ -48,6 +53,7 @@ Pesos aproximados. [R4:2] [R4:3]
 > Las tres esquinas se dejan sin cortar, 5 cm, hasta el final. [R4:11]
 1. Trazar el triángulo de 1 m con el orificio al centro. [R4:11]
 2. Cortar un lado desde arriba, luego el otro y al final la base. [R4:11]
+% esquinas5|Orden de los cortes. En rojo, las esquinas que se dejan para el final. [R4:11]
 3. Un lado en leve ángulo hacia adentro, para que la pieza no caiga sobre la víctima. [R4:11]
 4. Poner perno con presilla si hace falta, para sujetar la pieza. [R4:11]
 5. Cortar las esquinas y retirar la pieza hacia afuera. [R4:11]
@@ -58,10 +64,13 @@ Pesos aproximados. [R4:2] [R4:3]
 1. Trazar el cuadrado de 1 m con el orificio al centro. [R4:12]
 2. Poner tres pernos con ojo en triángulo, por dentro del corte. [R4:12]
 3. Fijar el trípode y armar la ventaja mecánica. [R4:12]
+% tripode|Tres pernos dentro del corte sostienen la pieza. [R4:12]
 4. Cortar los lados por completo. El último, en ángulo de 15°. [R4:13]
+% ult15|El corte visto de costado. [R4:12] [R4:13]
 - Sin trípode: castillo de cuartones con un madero encima. [R4:12]
 + Con motoamoladora, losa más gruesa que el disco
 1. Trazar un cuadrado de 1 m y otro de 70 cm adentro. [R4:14]
+% doble-cuadro|En naranja, la franja que se rompe. [R4:14] [R4:15]
 2. Tres pernos dentro del cuadrado chico, y trípode. [R4:14]
 3. Cortar el cuadrado exterior. [R4:14]
 4. Cortar el cuadrado interior. [R4:15]
@@ -69,6 +78,7 @@ Pesos aproximados. [R4:2] [R4:3]
 6. Meter la motoamoladora en la franja y terminar el corte. Último corte a 15°. [R4:15]
 ## corte-colgado|Cortar colgado de un muro|altura cuerdas eslinga acero
 > Tres cuerdas y tres anclajes separados: rescatista, seguridad y herramienta. [R4:16]
+% tres-cuerdas|Cada cuerda con su propio anclaje. [R4:16]
 1. Arriba, mínimo tres rescatistas en cuerdas y seguridad. Un cuarto controla la salida y mira desde abajo. [R4:16]
 2. Hacer el orificio de búsqueda, medir el ambiente y ubicar a la víctima. [R4:17]
 3. Poner pernos para sujetar la pieza si puede caer adentro. [R4:17]
@@ -109,6 +119,7 @@ Pesos aproximados. [R4:2] [R4:3]
 Gasolina: 10 a 20 psi hasta 4", y sube su mínimo hasta 20 psi en 14". [R5:3]
 + Cortar
 - Boquilla a 90° y a 6 mm del metal, máximo 25 mm. Avanzar en zigzag corto. [R5:10]
+% llama|Posición de la boquilla. [R5:10]
 - Llama correcta: ruge y tiene núcleo azul oscuro de 4 a 5 mm. [R5:8] [R5:9]
 - Silba y se separa: falta combustible. Rayas anaranjadas: sobra. [R5:9]
 ~ **Número de tabla:** los pasos remiten a la "Tabla 11" [R5:7]. La tabla de presiones es la N° 13 [R5:3].
