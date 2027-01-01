@@ -362,16 +362,15 @@ const SHORES=[
   M.paso('Placa doble central','Placas de 30×60 cm a media altura: 8 clavos en cada transmisor.','[B4:53] [G:2-11]');
   M.placa('Placa doble central',-30,30,mid-15,mid+15,[...pat(8,-q,mid,90,24,6),...pat(8,q,mid,90,24,6)],{med:'30×60'});
   M.paso('Difusor','Entrar la doble T armada y centrarla bajo la carga. Difusor de 4×4 × 90 cm a nivel.','[B4:53] [G:2-21]');M.caja('Difusor','4×4',-45,45,0,10,-5,5,{e:[0,-35,0]});
-  M.paso('Cuñas: apretar al final','Par de cuñas de 4×4 bajo cada transmisor. Comprobar que esté a plomo y golpear las dos al mismo tiempo.','[B4:53] [G:2-21]');
-  for(const x of[-q,q])M.cunas('4×4','zy',10,20,-22.5,22.5,x-5,x+5,[0,-5,-50],[0,-5,50],{largoU:1});
-  M.paso('Cerrar con medias placas','Placas de 30×15 cm en cada pie, para encerrar las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[B4:53] [G:2-11]');
-  for(const x of[-q,q])M.caja('Media placa inferior','Terciado 18 mm',x-5,x+5,0,30,0,0,{nolista:1}),M.piezas.pop();
-  for(const x of[-q,q]){const s=Math.sign(x);M.pon({n:'Media placa inferior',m:'Terciado 18 mm',med:'15×30',L:null,p:rect(-5,5,0,30),a:s>0?x+5:x-6.8,b:s>0?x+6.8:x-5,f:'zy',g:[0,1],e:[s*40,0,0],ck:'placa',k:kx([...pat(4,0,5,0,6,6),...pat(4,0,24.5,0,6,7)],s>0?x+6.8:x-6.8,s)})}
+  M.paso('Cuñas: apretar al final','Par de cuñas de 4×4 bajo cada transmisor. Van paralelas al difusor. Comprobar que esté a plomo y golpear las dos al mismo tiempo.','[B4:53] [G:2-21]');
+  for(const x of[-q,q])M.cunas('4×4','xy',10,20,x-22.5,x+22.5,-5,5,[0,-5,-30],[0,-5,30],{largoU:1});
+  M.paso('Cerrar con medias placas','Placas de 30×15 cm de frente en cada pie, por ambos lados, para encerrar las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[B4:53] [B4:54] [G:2-11]');
+  for(const x of[-q,q])M.placa('Media placa inferior',x-7.5,x+7.5,0,30,[...pat(4,x,5,0,7,6),...pat(4,x,24.5,0,6,7)],{med:'15×30',sep:75});
   M.cota([-58,0,0],[-58,H,0],`${H} cm`);M.cota([-q,-10,8],[q,-10,8],'45 cm');M.cota([40,20,8],[40,t,8],`${H-30} cm`);M.muro(-100,100,H,H+14,-70,70,'losa');return{}},
  medir:v=>[['Altura libre (la menor de 3)',`${v.H} cm`,'[B4:54]'],['Menos receptor, difusor y cuñas 4×4','− 30 cm','[B4:54]'],['Transmisores',`${v.H-30} cm`,'cálculo'],['Posición en el receptor de 90 cm','22,5 y 67,5 cm','[B4:54]']],
  mt:['Con tres transmisores: dividir el receptor en 6 y ubicarlos en la 1ª, 3ª y 5ª marca. [B4:54]'],uniones:['doble-sup','doble-med','media'],
  tabla:{c:'[G:2-20]',h:['Altura','Carga total'],f:[['8 pies (2,44 m)','16.000 lb (7.257 kg)'],['10 pies (3,05 m)','10.000 lb (4.536 kg)'],['12 pies (3,66 m)','7.000 lb (3.175 kg)']]},
- ojo:['**Dirección de las cuñas.** En la lámina BRU las cuñas salen por los costados del difusor [B4:53]. Con los transmisores a 45 cm no caben dos pares de 45 cm en línea, por eso el modelo las cruza y pone la media placa por fuera. Seguir la práctica del grupo.','**Carga.** BRU: 7.500 kg hasta 2,40 m [B4:53]. GOA: 7.257 kg [G:2-20]. La tabla BRU por poste da 2 × 3.200 = 6.400 kg [B4:31].']},
+ ojo:['**Tamaño de las cuñas.** BRU dibuja cuñas de 4×4 [B4:53], de 45 cm [B4:32]. Van paralelas al difusor, y con los transmisores a 45 cm los dos pares quedan topándose al centro. GOA usa cuñas de 2×4 [G:2-21], de 30 cm, que dejan unos 15 cm para golpear por dentro.','**Carga.** BRU: 7.500 kg hasta 2,40 m [B4:53]. GOA: 7.257 kg [G:2-20]. La tabla BRU por poste da 2 × 3.200 = 6.400 kg [B4:31].']},
 {id:'vertical-2',n:'Vertical de 2 transmisores',g:'Verticales (pisos y cielos)',sub:'Marco con larguero y diagonales',clase:'2',carga:v=>v.H<=240?'7.500 kg':v.H<=300?'4.500 kg':'3.000 kg',cc:'[R7:15]',lam:['g62'],
  uso:'RUPEC lo llama "vertical doble T (clase 2)". Con dos iguales unidos se forma el cubo de poder. [R7:13] [R7:20]',
  pr:[{k:'H',n:'Altura libre piso a cielo',min:180,max:360,v:240,st:5,u:'cm'},{k:'S',n:'Separación entre transmisores',min:90,max:120,v:120,st:5,u:'cm'}],
