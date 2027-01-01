@@ -53,7 +53,7 @@ function inclinado(M,H,A,o={}){
     const qx=xe-d*cA-3;M.placa('Placa del pie',xe-30,xe,0,30,[...pat(8,xe-15,5,0,24,6),...pat(5,qx,cl(qx),-A,11,6)],{z});
     const mx=(10+xe)/2,my=cl(mx);
     if(my>68){P('Diagonales','Dos diagonales de 2×4, una por lado, desde la parte baja del receptor hasta el punto medio del transmisor. 3 clavos en cada extremo.','[B4:42] [B4:30]');
-    for(const s of[1,-1]){const a=s>0?z+5:z-10;M.liston('Diagonal','2×4',5,40,mx,my,10,a,a+5,{ext:6,e:[0,0,s*75],ci:'[B4:42]',pul:'Reduce el riesgo de pandeo del transmisor.',k:kz([...pat(3,5,40,0,5,5),...pat(3,mx,my,0,5,5)],s>0?z+10:z-10,s)})}}
+    for(const s of[1,-1]){const a=s>0?z+5:z-10;M.liston('Diagonal','2×4',5,40,mx,my,10,a,a+5,{ext:6,...(o.ras?{lim:[sA,cA,sA*13.8+cA*H]}:{}),e:[0,0,s*75],ci:'[B4:42]',pul:'Reduce el riesgo de pandeo del transmisor.',k:kz([...pat(3,5,40,0,5,5),...pat(3,mx,my,0,5,5)],s>0?z+10:z-10,s)})}}
     P('Soporte inferior','Soporte de 2×4 de mínimo 60 cm con 14 clavos, detrás del pie del transmisor. Dejar 10 cm entre los dos, para las cuñas.','[B4:45] [B4:42]');
     M.caja('Soporte inferior','2×4',xe+10,xe+70,10,15,z-5,z+5,{e:[35,25,0],ci:'[B4:45]',k:ky(pat(14,xe+40,z,0,50,6),15,1)});
     P('Anclaje al suelo','Madero de 4×4 con 2 estacas de 1 m detrás del difusor. Dejar 10 cm entre los dos, para las cuñas.','[B4:44] [B4:45]');
@@ -68,8 +68,8 @@ function baseCanal(M,xe,z,cl){
   const a=xe-45,b=xe+45;
   M.caja('Fondo de base canal','2×4',a,b,0,5,z-5,z+5,{e:[0,-30,0]});
   M.caja('Tope de base canal','2×4',xe,b,5,10,z-5,z+5,{e:[30,25,0],k:ky(pat(11,xe+22.5,z,0,37,6),10,1)});
-  const q=xe-8;
-  for(const s of[1,-1]){const w=s>0?z+5:z-10;M.caja('Lateral de base canal','2×6',a,b,0,15,w,w+5,{e:[0,0,s*40],k:kz([...pat(7,xe,2.5,0,80,2.4),...(cl?pat(5,q,Math.min(10.5,Math.max(8.5,cl(q))),0,9,5):[])],s>0?z+10:z-10,s)})}
+  const in_=cl?cl(0)-cl(1):1,q=cl?(cl(0)-10)/in_:0,an=-Math.atan(in_)*180/Math.PI;
+  for(const s of[1,-1]){const w=s>0?z+5:z-10;M.caja('Lateral de base canal','2×6',a,b,0,15,w,w+5,{e:[0,0,s*40],k:kz([...pat(7,xe,2.5,0,80,2.4),...(cl?pat(5,q,10,an,7,5):[])],s>0?z+10:z-10,s)})}
 }
 function anclaje(M,x,z,n=2){
   M.caja('Madero de anclaje','4×4',x+10,x+20,0,10,z-50,z+50,{e:[40,0,0]});
@@ -86,8 +86,8 @@ function marco(M,H,S,o={}){ // dos transmisores con larguero y diagonales (RUPEC
   for(const q of[-x,x])M.caja('Transmisor','4×4',q-5,q+5,20,top,z-5,z+5,{ci:'[R7:14]',pul:'Largo = altura libre menos receptor, difusor y cuñas.'});
   P('Larguero central','Horizontal de 2×4 al centro, antes que las diagonales. 3 clavos en cada transmisor.','[B4:30] [G:2-27]');
   M.caja('Larguero','2×4',-x-7,x+7,mid-5,mid+5,w,w+5,{e:[0,0,s*55],k:kz([...pat(3,-x,mid,0,5,5),...pat(3,x,mid,0,5,5)],zf,s)});
-  }const g=(q,a,b)=>[...pat(4,q,a,0,7,6),...pat(4,q,b,0,6,10)];
-  const pl=(n,q,y,a,b,l)=>M.placa(n,q-7.5,q+7.5,y,y+30,g(q,a,b),{lados:l,z,med:'15×30'});
+  }const g=(q,a,b)=>[...pat(4,q,a,0,6,6),...pat(4,q,b,0,6,n6)],n6=7;
+  const pl=(n,q,y,a,b,l)=>M.placa(n,q<0?q-5:q-10,q<0?q+10:q+5,y,y+30,g(q,a,b),{lados:l,z,med:'15×30'});
   const dia=(y1,y2)=>M.liston('Diagonal','2×4',-x,y1,x+4,y2,10,w,w+5,{ext:7,e:[0,0,s*75],k:kz([...pat(3,-x,y1,0,5,5),...pat(3,x+4,y2,0,5,4)],zf,s)});
   if(solo(1)){P('Medias placas superiores','Placas de 30×15 cm × 18 mm: 4 clavos en el receptor y 4 en el transmisor.','[R7:15] [G:2-11]');
   pl('Media placa superior',-x,top-20,top+5,top-10,[1,-1]);pl('Media placa superior',x,top-20,top+5,top-10,[-s]);
@@ -98,7 +98,7 @@ function marco(M,H,S,o={}){ // dos transmisores con larguero y diagonales (RUPEC
   for(const q of[-x,x])M.cunas('4×4','xy',10,20,q-22.5,q+22.5,z-5,z+5,[-45,-15,0],[45,-15,0],{largoU:1});
   }if(solo(4)){P('Diagonal de abajo','Con las cuñas ya apretadas, diagonal de 2×4 que alcanza el difusor. 3 clavos por unión.','[G:2-27] [G:2-5]');dia(mid-14,5);
   P('Medias placas inferiores','Placas de 30×15 cm para encerrar las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[R7:15] [G:2-11]');
-  pl('Media placa inferior',-x,0,5,24.5,[1,-1]);pl('Media placa inferior',x,0,5,24.5,[-s]);
+  pl('Media placa inferior',-x,0,5,25.5,[1,-1]);pl('Media placa inferior',x,0,5,25.5,[-s]);
   }return{x,top,mid};
 }
 function cubo(M,H,S){
@@ -111,9 +111,9 @@ function cubo(M,H,S){
   M.paso('Cuñas','Un par de cuñas bajo cada transmisor. Golpear las dos al mismo tiempo, hasta que los marcos aprieten contra la losa. Revisar la separación.','[G:2-31]');dos(3);
   const top=H-10,mid=(20+top)/2;
   M.paso('Unir con horizontales','Largueros de 2×4 por ambos costados. Empezar por el más bajo y subir.','[R7:20] [G:2-31]');
-  for(const s of[1,-1]){const a=s>0?h+5:-h-10;for(const y of[mid,top-12])M.pon({n:'Larguero de unión',m:'2×4',L:S+20,p:rect(-h-10,h+10,y-5,y+5),a,b:a+5,f:'zy',g:[1,0],e:[s*60,0,0],k:kx([...pat(3,-h,y,0,5,5),...pat(3,h,y,0,5,5)],s>0?h+10:-h-10,s)})}
+  for(const s of[1,-1]){const a=s>0?h+5:-h-10;for(const y of[mid,top-12])M.pon({n:'Larguero de unión',m:'2×4',L:S+10,p:rect(-h-5,h+5,y-5,y+5),a,b:a+5,f:'zy',g:[1,0],e:[s*60,0,0],k:kx([...pat(3,-h,y,0,5,5),...pat(3,h,y,0,5,5)],s>0?h+10:-h-10,s)})}
   M.paso('Diagonales de unión','Diagonales de 2×4 en cada rectángulo que queda. No juntar demasiadas diagonales en un mismo punto del transmisor.','[R7:20] [G:2-31]');
-  for(const s of[1,-1]){const a=s>0?h+5:-h-10;for(const[y1,y2]of[[mid+14,top-26],[mid-14,40]])M.liston('Diagonal de unión','2×4',-h*s,y1,h*s,y2,10,a,a+5,{f:'zy',ext:7,e:[s*80,0,0],k:kx([...pat(3,-h*s,y1,0,5,5),...pat(3,h*s,y2,0,5,5)],s>0?h+10:-h-10,s)})}
+  for(const s of[1,-1]){const a=s>0?h+5:-h-10;for(const[y1,y2]of[[mid+14,top-26],[mid-14,40]])M.liston('Diagonal de unión','2×4',-h*s,y1,h*s,y2,10,a,a+5,{f:'zy',ext:1,e:[s*80,0,0],k:kx([...pat(3,-h*s,y1,0,5,5),...pat(3,h*s,y2,0,5,5)],s>0?h+10:-h-10,s)})}
   M.paso('Cerrar abajo','Diagonal de abajo de cada marco, clavada al difusor, y medias placas de 30×15 cm que encierran las cuñas: 4 clavos en el difusor y 4 en el transmisor.','[G:2-31] [G:2-11]');dos(4);
   M.paso('Revisión final','Cuñas apretadas, patrones de clavos completos y, si se puede, anclar al cielo y al piso.','[G:2-31]');
 }
@@ -145,13 +145,13 @@ function vano(M,W,Hv,o={}){ // ventana y puerta armadas en el sitio. Origen: esq
   tri(W-5,Hv,-1,-1);
   P('Confinar las cuñas','Soportes de 2×4 clavados contra las cuñas en las otras tres esquinas. Clavos de doble cabeza, para poder reajustar.','[B4:50] [B4:51]');
   const yb=puerta?Hv-62:0;
-  M.liston('Soporte','2×4',10,Hv-34,34,Hv-5,10,5,10,{ext:5,e:[0,0,50],k:kz([[10,Hv-36],[13,Hv-30],[28,Hv-10],[34,Hv-6]],10,1)});
-  M.liston('Soporte','2×4',10,40,34,5,10,5,10,{ext:5,e:[0,0,50],k:kz([[10,42],[13,36],[28,11],[34,6]],10,1)});
-  M.liston('Soporte','2×4',W-10,40,W-34,5,10,5,10,{ext:5,e:[0,0,50],k:kz([[W-10,42],[W-13,36],[W-28,11],[W-34,6]],10,1)});
-  if(!o.acceso){
+  const dx=Math.min(24,W/2-22);
+  for(const[x,sx,y,sy]of[[10,1,Hv,-1],[10,1,0,1],[W-10,-1,0,1]]){const A=[x,y+sy*36],B=[x+sx*dx,y+sy*5],u=(t,n=0)=>[A[0]+(B[0]-A[0])*t+n,A[1]+(B[1]-A[1])*t];M.liston('Soporte','2×4',...A,...B,10,5,10,{ext:4,e:[0,0,50],k:kz([u(0,-sx*2),u(.16),u(.95,-sx*2),u(1.04)],10,1)})}
+  const cabeX=puerta||Hv>=100;if(!o.acceso&&!cabeX)M.paso('Tirantes en X','En un vano tan bajo no caben entre los soportes, por eso no se dibujan. Consultar al especialista en estructuras si hacen falta.','[B4:50]');
+  if(!o.acceso&&cabeX){
     P(puerta?'Diagonales superiores':'Tirantes en X',puerta?'Diagonales de 2×4 en X en la parte alta. En las esquinas de abajo solo si la puerta no se usa como acceso.':'Tirantes de 2×4 en X, uno por cada cara. Solo si el vano no se usa como acceso.',puerta?'[B4:51]':'[B4:50] [G:2-50]');
-    const a=puerta?124:58,b=Hv-44;M.liston('Tirante','2×4',10,a,W-10,b,10,5,10,{ext:5,e:[0,0,70],k:kz([...pat(3,10,a,0,5,5),...pat(3,W-10,b,0,5,5)],10,1)});
-    M.liston('Tirante','2×4',10,b,W-10,a,10,-10,-5,{ext:5,e:[0,0,-70],k:kz([...pat(3,10,b,0,5,5),...pat(3,W-10,a,0,5,5)],-10,-1)});
+    const fr=puerta?[124,Hv-44]:[50,Hv-38],tr=puerta?[Hv-44,124]:[Hv-20,30];
+    for(const[[a,b],d]of[[fr,1],[tr,-1]])M.liston('Tirante','2×4',10,a,W-10,b,10,d>0?5:-10,d>0?10:-5,{ext:5,e:[0,0,d*70],k:kz([...pat(3,10,a,0,5,5),...pat(3,W-10,b,0,5,5)],d*10,d)});
   }
   revisa(M);M.cota([0,-22,0],[W,-22,0],`Vano ${W} cm`);M.cota([-22,0,0],[-22,Hv,0],`Vano ${Hv} cm`);
   M.muro(-60,0,puerta?0:-60,Hv+60,-25,0);M.muro(W,W+60,puerta?0:-60,Hv+60,-25,0);M.muro(0,W,Hv,Hv+60,-25,0);if(!puerta)M.muro(0,W,-60,0,-25,0);
@@ -196,10 +196,10 @@ function pisoInclinado(M,ang,h1,S,tipo,sepP){
   const dg=(z,sg,A,B)=>{const w=sg>0?z+5:z-10;M.liston('Diagonal','2×4',...A,...B,10,w,w+5,{ext:5,e:[0,0,sg*60],k:kz([...pat(3,...A,0,5,5),...pat(3,...B,0,5,4)],sg>0?z+10:z-10,sg)})};
   for(const z of zs){dg(z,1,[0,yL(0)+2],[x2,7]);dg(z,-1,[x1,7],[S,yL(S)+2])}
   P('Medias placas','Media placa de 15×30 cm en el lado opuesto a cada diagonal, arriba y abajo: 4 clavos en cada madero.',conn?'[R7:26]':'[R7:29]');
-  for(const z of zs){const pl=(x,y,sg,gi)=>{const C=Math.cos(gi),Sn=Math.sin(gi),R=(u,v)=>[x+u*C-v*Sn,y+u*Sn+v*C];
-      M.placa('Media placa',0,0,0,0,[...[[-3,8],[3,8],[3,13],[-3,13]].map(q=>R(...q)),...[[-3,-4],[3,-4],[3,-11],[-3,-11]].map(q=>R(...q))],{p:[R(-7.5,-15),R(7.5,-15),R(7.5,15),R(-7.5,15)],lados:[sg],z,med:'15×30'})};
-    const gi=conn?a:0;pl(0+5*Math.sin(gi),yL(0)-5,-1,gi);pl(S+5*Math.sin(gi),yL(S)-5,1,gi);
-    const yb=conn?15:15;pl(x1,yb,1,0);pl(x2,yb,-1,0)}
+  for(const z of zs){const pl=(x,y,sg,gi,d,ab)=>{const C=Math.cos(gi),Sn=Math.sin(gi),R=(u,v)=>[x+(u+d)*C-v*Sn,y+(u+d)*Sn+v*C],N=(u,v)=>{const q=R(u-d,v);return ab&&conn&&v>0?[q[0]-(q[1]-10)*T,q[1]]:q};
+      M.placa('Media placa',0,0,0,0,[...[[-3,8],[3,8],[3,13],[-3,13]].map(q=>ab?N(...q):R(q[0]-d,q[1])),...[[-3,-6],[3,-6],[3,-12],[-3,-12]].map(q=>ab?N(...q):R(q[0]-d,q[1]+2))],{p:[R(-7.5,-15),R(7.5,-15),R(7.5,15),R(-7.5,15)],lados:[sg],z,med:'15×30'})};
+    const gi=conn?a:0;pl(0+5*Math.sin(gi),yL(0)-5,-1,gi,2.5);pl(S+5*Math.sin(gi),yL(S)-5,1,gi,-2.5);
+    pl(x1,15,1,0,conn?0:2.5,1);pl(x2,15,-1,0,conn?1.5:-2.5,1)}
   P('Unir las dos secciones',`Amarrar los transmisores cortos y los largos entre secciones. Extremo bajo (90 cm o menos): terciado de 18 mm de 30 a 60 cm de ancho. Extremo alto: horizontales y diagonales.`,conn?'[R7:26] [R7:27]':'[R7:29] [R7:30]');
   const lado=(x,b,yt,ext)=>{ // plano que contiene los dos transmisores
     const bj=conn?10:20,Lp=Math.hypot(b-x,yt-bj),ux=(x-b)/Lp,uy=(yt-bj)/Lp,sg=ext;
@@ -208,7 +208,7 @@ function pisoInclinado(M,ang,h1,S,tipo,sepP){
   {const{f,Lp}=lado(0,x1,yL(0),-1);const m=Math.max(Lp/2+4,22);M.pon({n:'Placa de unión',m:'Terciado 18 mm',med:`${sepP+10}×30`,L:null,p:rect(-h-5,h+5,m-15,m+15),a:0,b:1.8,f,g:[1,0],e:[-55,0,0],ck:'placa',k:kf(f,[...pat(5,-h,m,90,20,6),...pat(5,h,m,90,20,6)],1.8)})}
   {const{f,Lp}=lado(S,x2,yL(S),1);const ys=Lp>150?[Lp*.5,Lp-14]:[Lp-14],ini=conn?24:34;
     for(const y of[...ys,ini])M.pon({n:'Horizontal de unión',m:'2×4',L:sepP+10,p:rect(-h-5,h+5,y-5,y+5),a:0,b:5,f,g:[1,0],e:[55,0,0],k:kf(f,[...pat(3,-h,y,0,5,5),...pat(3,h,y,0,5,5)],5)});
-    M.liston('Diagonal de unión','2×4',-h,ini+12,h,Lp-26,10,0,5,{f,ext:5,e:[75,0,0],k:kf(f,[...pat(3,-h,ini+12,0,5,5),...pat(3,h,Lp-26,0,5,5)],5)})}
+    const cor=[ini,...ys];for(let i=0;i+1<cor.length;i++){const u=cor[i]+11.5,w=cor[i+1]-11.5,sg=i%2?-1:1;if(w>u)M.liston('Diagonal de unión','2×4',-h*sg,u,h*sg,w,10,0,5,{f,ext:5,e:[75,0,0],k:kf(f,[...pat(3,-h*sg,u,0,5,5),...pat(3,h*sg,w,0,5,5)],5)})}}
   if(!conn)revisa(M);
   const e=14,lx0=xi-20,lx1=xf+20;
   M.losa={ang:a,x0:lx0,x1:lx1,y0:yL(0)+10/c,esp:e,z0:-sepP/2-45,z1:sepP/2+45};
@@ -240,13 +240,14 @@ const SHORES=[
 {id:'inclinados-unidos',n:'Inclinados conectados',g:'Inclinados (muros)',sub:'Tres sistemas amarrados, clase 3',clase:'3',carga:'Suma de cada sistema',cc:'[B4:48]',lam:['g103'],
  uso:'Todos los inclinados deben quedar conectados entre sí con largueros y diagonales en X o V. Con dos o más conectados es clase 3 y la resistencia es la suma. [B4:48]',
  pr:[{k:'H',n:'Altura del punto de apoyo',min:180,max:365,v:260,st:5,u:'cm'},{k:'A',n:'Ángulo con el suelo',op:[45,60],v:60,u:'°'},{k:'S',n:'Separación entre sistemas',min:150,max:300,v:240,st:10,u:'cm'}],
- hacer(M,v){let r;M.paso('Armar tres inclinados sólidos',`Cada uno como indica su propia ficha, a ${v.S} cm entre ejes, con sus cuñas ya apretadas. Los largueros van después de las cuñas.`,'[B4:48] [B4:43] [G:3-18]');for(const z of[-v.S,0,v.S]){const c=M.cotas.length;r=inclinado(M,v.H,v.A,{z,P:()=>{}});if(z!==v.S)M.cotas.length=c}
+ hacer(M,v){let r;M.paso('Armar tres inclinados sólidos',`Cada uno como indica su propia ficha, a ${v.S} cm entre ejes, con sus cuñas ya apretadas. Los largueros van después de las cuñas.`,'[B4:48] [B4:43] [G:3-18]');for(const z of[-v.S,0,v.S]){const c=M.cotas.length;r=inclinado(M,v.H,v.A,{z,ras:1,P:()=>{}});if(z!==v.S)M.cotas.length=c}
   const{cA,sA}=r,n=[sA,cA,0],u=[cA,-sA,0],o=[13.8,v.H,0],LL=r.L,f=w=>({o:o.map((q,i)=>q+n[i]*w),u:[0,0,1],v:u,w:n});
-  const a=35,b=LL-38,S=v.S;
+  const a=43,b=LL-38,S=v.S;
   M.paso('Largueros horizontales','Uno en la parte alta de los transmisores y otro en la parte baja. Mínimo 2×4. 3 clavos en cada transmisor.','[B4:48] [G:3-7]');
   for(const y of[a,b])M.pon({n:'Larguero de unión',m:'2×4',L:2*S+20,p:rect(-S-10,S+10,y-5,y+5),a:0,b:5,f:f(0),g:[1,0],e:n.map(q=>q*60),k:kf(f(0),[-S,0,S].flatMap(z=>pat(3,z,y,0,5,5)),5)});
-  M.paso('Diagonales en X','Desde la parte baja del primer sistema hasta la parte alta del último, clavadas a cada transmisor que cruzan.','[B4:48] [G:3-7]');
-  const d1=(b-a)-26;[[0,1],[5,-1]].forEach(([w,s])=>{const k=z=>(a+b)/2+s*(z/S)*d1/2;M.liston('Diagonal en X','2×4',-S,k(-S),S,k(S),10,w,w+5,{f:f(0),ext:8,e:n.map(q=>q*(80+w*6)),k:kf(f(0),[-S,S,...(w?[0]:[])].flatMap(z=>pat(3,z,k(z),0,5,5)),w+5)})});
+  M.paso('Diagonales en X','Desde la parte baja del primer sistema hasta la parte alta del último, clavadas donde cruzan cada sistema. La primera va sobre los transmisores y la segunda sobre los largueros.','[B4:48] [G:3-18]');
+  const d1=(b-a)-26,z2=S-16,k1=z=>(a+b)/2+(z/S)*d1/2,dg=(w,x1,y1,x2,y2,pts)=>M.liston('Diagonal en X','2×4',x1,y1,x2,y2,10,w,w+5,{f:f(0),ext:5,e:n.map(q=>q*(80+w*6)),k:kf(f(0),pts.flatMap(([x,y])=>pat(3,x,y,0,5,5)),w+5)});
+  dg(0,-S,k1(-S),S,k1(S),[-S,0,S].map(z=>[z,k1(z)]));dg(5,-z2,b,z2,a,[[-z2,b],[0,(a+b)/2],[z2,a]]);
   revisa(M);M.cota([r.xe+30,20,-S],[r.xe+30,20,0],`${S} cm`);M.muro(-30,0,0,Math.max(v.H+130,330),-S-70,S+70);return r},
  medir:(v,r)=>[['Separación entre sistemas',`${v.S} cm`,'[B4:48] [G:3-7]'],['Largo de cada transmisor',`${Math.round((v.H-10)*(v.A===60?1.15:1.41))} cm`,'[B4:41]'],['Largueros',`${2*v.S+20} cm (o empalmar en el centro del transmisor)`,'modelo [G:3-7]']],
  mt:['Si el muro se desmorona, poner terciado de 18 mm detrás del receptor. [B4:48]','Empalme de largueros: al centro del transmisor, cubierto con media placa y 8 clavos. [G:3-7]','Transmisor 4×4 de más de 11 pies (3,35 m): requiere larguero al medio. [G:3-7]','Entre paños con X: máximo 40 pies (12 m) entre centros. [G:3-7]'],
@@ -258,7 +259,7 @@ const SHORES=[
  hacer(M,v){const A=60,t=Math.tan(rad(A)),H1=v.H,H2=H1+120*t,cA=.5,sA=Math.sin(rad(A)),sop=60;const top=H2+sop+5;
   const P=(a,b,c)=>M.paso(a,b,c);
   P('Receptor largo',`Receptor de 4×4 de ${Math.round(top)} cm. Si no hay madera de ese largo, empalmar con dos 2×4 de 60 cm. Argolla arriba para izar material y asegurar al rescatista.`,'[R7:33] [R7:41]');
-  const hu=Math.min(320,top-60);M.caja('Receptor (tramo bajo)','4×4',0,10,0,hu,-5,5,{e:[-35,0,0]});M.caja('Receptor (tramo alto)','4×4',0,10,hu,top,-5,5,{e:[-35,40,0]});
+  const hu=Math.min(300,top-60);M.caja('Receptor (tramo bajo)','4×4',0,10,0,hu,-5,5,{e:[-35,0,0]});M.caja('Receptor (tramo alto)','4×4',0,10,hu,top,-5,5,{e:[-35,40,0]});
   for(const s of[1,-1]){const a=s>0?5:-10;M.caja('Empalme','2×4',0,10,hu-30,hu+30,a,a+5,{e:[0,0,s*45],k:kz([...pat(8,5,hu-15,90,22,6),...pat(8,5,hu+15,90,22,6)],s>0?10:-10,s)})}
   M.caja('Argolla','Perno con ojo',3,7,top,top+12,-2,2,{mat:'acero',L:null,e:[0,30,0]});
   const xe=[H1,H2].map(H=>13.8+(H-13.8)/t),base=xe[1]+75;
@@ -292,9 +293,9 @@ const SHORES=[
  pr:[{k:'H',n:'Altura del apoyo más bajo',min:180,max:230,v:200,st:5,u:'cm'}],
  hacer(M,v){const t=Math.tan(rad(60)),H1=v.H,H2=H1+120*t,sA=Math.sin(rad(60)),cA=.5,y0=60,top=H2+65,P=(a,b,c)=>M.paso(a,b,c);
   P('Receptor','Receptor de 4×4, empalmado si hace falta, con argolla arriba. Abajo lleva dos apoyos laterales de 2×4 hasta el suelo que lo mantienen alineado.','[R7:36] [R7:40]');
-  const hu=Math.min(y0+300,top-60);M.caja('Receptor (tramo bajo)','4×4',0,10,y0,hu,-5,5,{e:[-35,0,0]});M.caja('Receptor (tramo alto)','4×4',0,10,hu,top,-5,5,{e:[-35,40,0]});
+  const hu=Math.min(y0+250,top-60);M.caja('Receptor (tramo bajo)','4×4',0,10,y0,hu,-5,5,{e:[-35,0,0]});M.caja('Receptor (tramo alto)','4×4',0,10,hu,top,-5,5,{e:[-35,40,0]});
   for(const s of[1,-1]){const a=s>0?5:-10;M.caja('Empalme','2×4',0,10,hu-30,hu+30,a,a+5,{e:[0,0,s*45],k:kz([...pat(8,5,hu-15,90,22,6),...pat(8,5,hu+15,90,22,6)],s>0?10:-10,s)})}
-  for(const s of[1,-1])M.liston('Apoyo lateral','2×4',s*60,0,s*6,y0+25,10,10,15,{f:'zy',ext:5,e:[40,0,s*40],k:kx(pat(3,s*3,y0+20,0,4,5),15,1)});
+  for(const s of[1,-1])M.liston('Apoyo lateral','2×4',s*60,s>0?0:-18,s*3,y0+(s>0?34:12),10,10,15,{f:'zy',ext:2,lim:[0,-1,0],e:[40,0,s*40],k:kx(pat(3,s*2,y0+(s>0?33:11),0,4,4),15,1)});
   M.caja('Argolla','Perno con ojo',3,7,top,top+12,-2,2,{mat:'acero',L:null,e:[0,30,0]});
   const xe=[H1,H2].map(H=>13.8+(H-8.8)/t);
   [H1,H2].forEach((H,i)=>{const cl=x=>H-2.5-t*(x-13.8+5*sA),L=Math.hypot(xe[i]-10,H-5);
@@ -305,7 +306,7 @@ const SHORES=[
    M.placa('Placa superior',0,30,H-30,H,[...pat(8,5,H-15,90,24,6),...pat(5,17.5,cl(17.5),-60,11,6)]);
    P(i?'Base canal del alto':'Base canal del bajo','Base canal en el pie. Si los apoyos están más cerca que 1,80 m puede ser más corta que 90 cm.','[R7:36] [R7:43]');baseCanal(M,xe[i],0,cl)});
   P('Refuerzos contra el pandeo','Diagonales de 2×4 por ambos lados entre receptor y transmisores.','[R7:36]');
-  const inv=y=>13.8-5*sA+(H2-2.5-y)/t;for(const s of[1,-1]){const a=s>0?5:-10,z=s>0?10:-10;for(const[ya,yb]of[[y0+12,H2*.42],[Math.abs(H1+75-hu)<45?hu-45:H1+75,H2*.42+30]]){const xb=inv(yb);M.liston('Diagonal','2×4',5,ya,xb,yb,10,a,a+5,{ext:7,e:[0,0,s*70],k:kz([...pat(3,5,ya,0,5,5),...pat(3,xb,yb,0,5,5)],z,s)})}}
+  const inv=y=>13.8-5*sA+(H2-2.5-y)/t;for(const s of[1,-1]){const a=s>0?5:-10,z=s>0?10:-10;for(const[ya,yb]of[[y0+62,H2*.42],[Math.abs(H1+75-hu)<45?hu-45:H1+75,H2*.42+30]]){const xb=inv(yb);M.liston('Diagonal','2×4',5,ya,xb,yb,10,a,a+5,{ext:7,e:[0,0,s*70],k:kz([...pat(3,5,ya,0,5,5),...pat(3,xb,yb,0,5,5)],z,s)})}}
   P('Anclaje','Madero de 4×4 con 2 estacas de 1 m detrás de la última base. Dejar 10 cm entre los dos, para las cuñas.','[R7:37]');
   const a=xe[0]+45,b=xe[1]-45;if(b-a>4)M.caja('Separador entre bases','4×4',a,b,0,10,-5,5,{e:[0,-30,0]});anclaje(M,xe[1]+45,0);
   P('Cuñas','Par de cuñas de 4×4 entre la última base y el madero. Golpear las dos al mismo tiempo. Una vez tomada la fuerza, estaca detrás de cada base.','[R7:37] [R7:43]');cunasAncla(M,xe[1]+45,0);
@@ -392,8 +393,8 @@ const SHORES=[
   M.paso('Cuñas','Un par de cuñas de 2×4 sobre el difusor bajo cada transmisor. Golpear las dos al mismo tiempo. Los refuerzos se clavan después de apretar.','[G:2-23] [G:2-5]');for(const x of xs)M.cunas('2×4','xy',10,15,x-15,x+15,-5,5,[-30,-15,0],[30,-15,0],{largoU:1});
   if(H>244){M.paso('Larguero central','Necesario si los postes 4×4 pasan de 8 pies (2,44 m). 5 clavos por poste. Va antes que las diagonales.','[G:2-24]');M.caja('Larguero','Terciado 15 cm de ancho',-L-7,L+7,mid-7.5,mid+7.5,5,6.8,{med:`${Math.round(2*L+14)}×15`,L:null,e:[0,0,45],ck:'placa',k:kz(xs.flatMap(x=>pat(5,x,mid,90,10,6)),6.8,1)})}
   M.paso('Diagonales en X','Una de 2×6 por cada cara, en sentidos opuestos, de difusor a receptor, clavada a cada poste. 5 clavos en los extremos.','[G:2-23] [G:2-24]');
-  const d=(s,w,y1,y2)=>M.liston('Diagonal','2×6',-L-12,y1,L+12,y2,15,w,w+5,{ext:8,e:[0,0,s*75],k:kz(xs.flatMap((x,i)=>{const y=y1+(y2-y1)*(x+L+12)/(2*L+24);return pat(5,x,y,90,8,6)}).concat(pat(5,-L-14,y1,0,6,7),pat(5,L+14,y2,0,6,7)),s>0?w+5:w,s)});
-  d(1,H>244?6.8:5,t+3,7);d(-1,-10,7,t+3);
+  const d=(s,w,y1,y2)=>M.liston('Diagonal','2×6',-L-12,y1,L+12,y2,15,w,w+5,{ext:8,e:[0,0,s*75],k:kz(xs.flatMap((x,i)=>{const y=y1+(y2-y1)*(x+L+12)/(2*L+24);return pat(5,x,y,90,8,6)}).concat(pat(5,-L-14,y1,0,6,5),pat(5,L+14,y2,0,6,5)),s>0?w+5:w,s)});
+  d(1,H>244?6.8:5,t+5,5);d(-1,-10,5,t+5);
   M.paso('Medias placas de abajo',`Por ambas caras, para encerrar las cuñas, salvo donde llega la diagonal. 4 clavos en cada madero. Total según GOA, con las de arriba: ${({3:5,4:8,5:11})[N]}.`,'[G:2-22] [G:2-24]');
   xs.forEach((x,i)=>{ if(i!==N-1)M.placa('Media placa inferior',x-7.5,x+7.5,0,30,g(x,5,23.5),{lados:[1],med:'15×30'});if(i!==0)M.placa('Media placa inferior',x-7.5,x+7.5,0,30,g(x,5,23.5),{lados:[-1],med:'15×30'})});
   revisa(M);M.cota([-L-44,0,0],[-L-44,H,0],`${H} cm`);M.cota([-L,-12,8],[-L+S,-12,8],`${S} cm`);M.muro(-L-70,L+70,H,H+14,-70,70,'losa');return{}},
@@ -506,7 +507,7 @@ const SHORES=[
   P('Placas','Placas triangulares de 18 mm en la esquina sin cuñas y de 15×30 cm en el centro.','[R7:18] [R7:19]');
   M.placa('Placa triangular',0,0,0,0,[...pat(8,W-17,H-5,0,18,6),...pat(5,W-10,H-19,90,9,5)],{p:[[W-5,H],[W-35,H],[W-5,H-30]],med:'30×30 triangular'});M.placa('Media placa',c-7.5,c+7.5,H-30,H,[...pat(4,c,H-5,0,7,6),...pat(4,c,H-20,0,6,10)],{med:'15×30'});
   P('Confinar las cuñas','Bisagras de 2×4 de 60 a 90 cm en las esquinas con cuñas, con clavos de doble cabeza.','[R7:18] [R7:19]');
-  for(const[x1,y1,x2,y2]of[[10,H-38,38,H-5],[10,48,42,5],[c,48,c-36,5],[c,48,c+36,5],[W-10,48,W-42,5]])M.liston('Bisagra','2×4',x1,y1,x2,y2,10,x1===c&&x2>c?-10:5,x1===c&&x2>c?-5:10,{ext:6,e:[0,0,x1===c&&x2>c?-50:50],k:kz([[x1,y1+1],[x1+(x2-x1)*.12,y1+(y2-y1)*.2],[x2-(x2-x1)*.14,y2+(y1-y2)*.08],[x2,y2+1]],x1===c&&x2>c?-10:10,x1===c&&x2>c?-1:1)});
+  for(const[x1,y1,x2,y2,d]of[[10,H-38,38,H-5,1],[10,48,42,5,1],[c,48,c-36,5,-1],[c,48,c+36,5,1],[W-10,48,W-42,5,-1]])M.liston('Bisagra','2×4',x1,y1,x2,y2,10,d<0?-10:5,d<0?-5:10,{ext:6,e:[0,0,d*50],k:kz([[x1,y1+1],[x1+(x2-x1)*.12,y1+(y2-y1)*.2],[x2-(x2-x1)*.14,y2+(y1-y2)*.08],[x2,y2+1]],d*10,d)});
   P('Diagonales superiores','Tirantes de 2×4 en X en la parte alta de cada paño.','[R7:18]');
   for(const[a,b]of[[10,c],[c,W-10]]){const y1=124,y2=H-44,f=a===10?0:0;M.liston('Tirante','2×4',a,y1,b,y2,10,5,10,{ext:3,e:[0,0,70],k:kz([...pat(3,a,y1,0,4,5),...pat(3,b,y2,0,4,5)],10,1)});M.liston('Tirante','2×4',a,y2,b,y1,10,-10,-5,{ext:3,e:[0,0,-70],k:kz([...pat(3,a,y2,0,4,5),...pat(3,b,y1,0,4,5)],-10,-1)})}
   revisa(M);M.cota([0,-22,0],[W,-22,0],`Vano ${W} cm`);M.cota([-22,0,0],[-22,H,0],`Vano ${H} cm`);M.muro(-60,0,0,H+60,-25,0);M.muro(W,W+60,0,H+60,-25,0);M.muro(0,W,H,H+60,-25,0);return{}},
@@ -515,7 +516,7 @@ const SHORES=[
 {id:'horizontal',n:'Horizontal de pasillo',g:'Horizontales',sub:'Entre dos muros paralelos',clase:'3',carga:'Según el muro más sólido',cc:'[B4:56]',lam:['g122'],
  uso:'Estabiliza murallas dañadas en pasillos. La resistencia depende del estado de la pared más sólida. [B4:55] [B4:56]',
  pr:[{k:'W',n:'Distancia entre muros',min:110,max:305,v:160,st:5,u:'cm'},{k:'H',n:'Alto del receptor',min:180,max:260,v:220,st:5,u:'cm'}],
- hacer(M,v){const{W,H}=v,ys=[25,H/2-5,H-45],P=(a,b,c)=>M.paso(a,b,c),xr=W-10;
+ hacer(M,v){const{W,H}=v,ys=[36,H/2,H-36],P=(a,b,c)=>M.paso(a,b,c),xr=W-10;
   P('Medir y cortar',`Medir la distancia entre muros arriba, al centro y abajo. Transmisor = distancia − receptor − difusor − cuñas = ${W-25} cm.`,'[B4:55]');
   P('Receptor','Receptor de 4×4 contra el muro firme. Bajo cada transmisor, un soporte de 2×4 × 36 cm con 5 clavos.','[B4:56]');
   M.caja('Receptor','4×4',xr,W,0,H,-5,5,{e:[35,0,0]});for(const y of ys)if(y>40||1)M.caja('Soporte de 36 cm','2×4',xr-5,xr,Math.max(0,y-36),y,-5,5,{e:[10,-15,0],L:36,k:kx(pat(5,0,(Math.max(0,y-36)+y)/2,90,Math.min(22,y-6),6),xr-5,-1)});
@@ -525,13 +526,13 @@ const SHORES=[
   P('Placas del receptor','Placa de 30×15 cm × 18 mm en cada unión de transmisor y receptor: 4 clavos en cada madero.','[B4:56] [G:2-11]');for(const y of ys)M.placa('Media placa',W-30,W,y-2.5,y+12.5,[...pat(4,W-5,y+5,0,6,7),...pat(4,W-20,y+5,0,10,6)],{lados:[1],med:'30×15'});
   P('Cuñas: apretar al final','Par de cuñas de 2×4 entre el difusor y cada transmisor. Golpear las dos al mismo tiempo, hasta que los transmisores queden firmes.','[B4:55]');for(const y of ys)M.cunas('2×4','xz',10,15,-15,15,y,y+10,[-10,15,-35],[-10,15,35]);
   P('Soportes angulares','Soporte o bisagra de 2×4 × 46 cm en el lado de las cuñas, para que no se suelten.','[B4:56]');
-  for(const y of ys){M.liston('Soporte angular','2×4',5,y+40,33,y+5,10,5,10,{L:46,e:[0,0,45],k:kz([[5,y+38],[9,y+33],[26,y+12],[32,y+5]],10,1)})}
-  P('Diagonales','Diagonales de 2×4 en X. No van si se debe circular por el pasillo.','[B4:56] [G:3-26]');
-  const a=ys[0]+5,b=ys[2]+5;M.liston('Diagonal','2×4',5,a,xr+5,b,10,-10,-5,{ext:6,e:[0,0,-70],k:kz([...pat(3,5,a,0,5,5),...pat(3,xr+5,b,0,5,5)],-10,-1)});M.liston('Diagonal','2×4',5,b,xr+5,a,10,-15,-10,{ext:6,e:[0,0,-95],k:kz([...pat(3,5,b,0,5,5),...pat(3,xr+5,a,0,5,5)],-15,-1)});
+  ys.forEach((y,i)=>{const d=i?1:-1,o=y+5;M.liston('Soporte angular','2×4',5,o+d*30,33,o,10,5,10,{L:46,ext:2.5,e:[0,0,45],k:kz([[5,o+d*30],[8,o+d*25],[24,o+d*2],[32,o]],10,1)})});
+  P('Diagonales','Diagonales de 2×4 en X, una por cada cara. No van si se debe circular por el pasillo.','[B4:56] [G:3-26]');
+  const a=ys[0]+20,b=ys[2]-13;for(const[y1,y2,d]of[[a,b,1],[b,a,-1]])M.liston('Diagonal','2×4',5,y1,xr+5,y2,10,d>0?5:-10,d>0?10:-5,{ext:5,e:[0,0,d*90],k:kz([...pat(3,5,y1,0,5,5),...pat(3,xr+5,y2,0,5,5)],d*10,d)});
   revisa(M);M.cota([0,H+10,0],[W,H+10,0],`${W} cm`);M.cota([15,ys[1]+18,12],[xr,ys[1]+18,12],`${W-25} cm`);M.muro(-25,0,0,H+50,-80,80);M.muro(W,W+25,0,H+50,-80,80);return{}},
  medir:v=>[['Distancia entre muros',`${v.W} cm`,'[B4:55]'],['Menos receptor','− 10 cm','[B4:55]'],['Menos difusor','− 10 cm','[B4:55]'],['Menos cuñas 2×4','− 5 cm','[B4:55]'],['Transmisor',`${v.W-25} cm`,'cálculo']],
  mt:['Largo máximo: 10 pies (3,05 m) en 4×4 y 16 pies (4,9 m) en 6×6. [G:3-28]','Separación entre transmisores: máximo 4 pies (1,2 m). [G:3-28]','Si hay que pasar, usar dos transmisores en vez de tres. [G:3-26]'],uniones:['media','x3'],
- ojo:['**Soporte del receptor.** BRU: 36 cm con 5 clavos [B4:56]. Si el transmisor de abajo queda a menos de 36 cm del piso, el soporte se corta a la altura disponible.','**Diagonales.** En el modelo las dos van por atrás para dejar a la vista las cuñas. GOA las pone en caras opuestas [G:3-26].']},
+ ojo:['**Cuñas de los transmisores.** Van atravesadas al difusor y no paralelas, porque justo debajo está la cuña de apoyo clavada, como en la lámina [B4:56] [G:3-27].']},
 {id:'caja',n:'Caja de maderos (entarimado)',g:'Cajas',sub:'Apoyo vertical o de carga levantada',clase:'3',carga:v=>v.C==='2×2'?'10.800 kg':'24.500 kg',cc:'[R6:18] [G:2-48]',lam:['g82'],
  uso:'Para poco espacio o para asegurar cargas mientras se levantan. Se ajusta en alto y ancho. [R6:18] [G:2-46]',
  pr:[{k:'N',n:'Niveles',min:4,max:12,v:8,st:1,u:''},{k:'L',n:'Largo de los maderos',min:45,max:100,v:60,st:5,u:'cm'},{k:'C',n:'Maderos por nivel',op:['2×2','3×3'],v:'2×2',u:''},{k:'B',n:'Base',op:['Sólida','Abierta'],v:'Sólida',u:''}],
@@ -540,15 +541,19 @@ const SHORES=[
      if(zx)M.caja('Madero','4×4',c-5,c+5,y,y+10,-h,h,{e});else M.caja('Madero','4×4',-h,h,y,y+10,c-5,c+5,{e})}};
   M.paso('Base',v.B==='Sólida'?'Primer nivel sólido, madero junto a madero. Obligatorio en tierra, asfalto o superficies más blandas que una losa.':'Base abierta: solo sobre hormigón firme y sin subterráneo debajo.','[G:2-47] [R6:19]');nivel(0,v.B==='Sólida');
   for(let i=1;i<N;i++){if(i===1)M.paso('Levantar por niveles','Deslizar los maderos con cuidado, alineados y en escuadra, cruzando cada nivel. Dejar al menos 10 cm (4") de traslape en las esquinas.','[G:2-47] [G:2-48]');if(i===Math.ceil(N/2))M.paso('Segunda mitad','Revisar alineación. La altura no debe pasar de 3 veces el lado menor.','[G:2-48]');nivel(i,false)}
-  M.paso('Cuñas arriba','Cuñas o rellenos hasta que todas las intersecciones estén en contacto con la carga.','[G:2-47] [R6:19]');const u=(N-1)%2;
-  const top=N*10,cs=[...Array(n)].map((_,j)=>-q+2*q*j/(n-1));for(const c of cs)for(const d of(n===2?cs:[cs[0],cs[2]])){if(u)M.cunas('2×4','zy',top,top+4,d-15,d+15,c-5,c+5,[0,N*9+20,-15],[0,N*9+20,15],{largoU:1});else M.cunas('2×4','xy',top,top+4,d-15,d+15,c-5,c+5,[-15,N*9+20,0],[15,N*9+20,0],{largoU:1})}
-  M.paso('Amarre contra réplicas','Terciado de 40 cm de largo y 1,5 veces el alto del madero en los cuatro lados, con clavos en los bordes superior e inferior.','[G:2-47] [R6:20]');
-  for(const s of[1,-1]){M.placa('Placa de amarre',-20,20,top/2-15,top/2+15,[...pat(7,0,top/2-10,0,34,2),...pat(7,0,top/2+10,0,34,2)],{lados:[s],h,med:'40×30',e:[0,0,s*40],nolista:0});}
+  M.paso('Cuñas arriba','Pares de cuñas sobre los cruces, a lo largo del madero de arriba, sin que un par tope con el otro. Apretar o rellenar hasta que todos los cruces toquen la carga.','[G:2-47] [R6:19]');const u=(N-1)%2,cu=c=>L<=50?0:L<75?c+Math.sign(c)*10:c;
+  const top=N*10,cs=[...Array(n)].map((_,j)=>-q+2*q*j/(n-1));for(const c of cs)for(const d of(L<=50?[0]:n===2?cs:[cs[0],cs[2]])){if(u)M.cunas('2×4','zy',top,top+4,cu(d)-15,cu(d)+15,c-5,c+5,[0,N*9+20,-15],[0,N*9+20,15],{largoU:1});else M.cunas('2×4','xy',top,top+4,cu(d)-15,cu(d)+15,c-5,c+5,[-15,N*9+20,0],[15,N*9+20,0],{largoU:1})}
+  const g0=-q+5,ws=n===2?[[g0,-g0]]:[[g0,-5],[5,-g0]],an=ws[0][1]-ws[0][0]-1,cabe=an>=12;
+  M.paso('Amarre contra réplicas',cabe?`Placas de terciado de 20 cm de alto en los cuatro lados y en todos los niveles. Entran entre las puntas que sobresalen, por eso aquí miden ${Math.round(an)} cm de largo. Se clavan en el borde de arriba y en el de abajo, cada 5 cm, a maderos de dos niveles distintos.`:'Terciado en los cuatro lados, clavado a maderos de dos niveles distintos. Con maderos tan cortos no cabe entre las puntas, por eso no se dibuja: usar maderos más largos.','[G:2-47] [R6:20]');
+  if(cabe)for(let i=v.B==='Sólida'?1:0;i+2<N;i++){const y=i*10+5,F=h-10;for(const[a,b]of ws){const x0=a+.5,x1=b-.5,m=Math.min(7,Math.floor((x1-x0-4)/5)+1),pts=[y+2.5,y+17.5].flatMap(Y=>[...Array(m)].map((_,k)=>[(x0+x1)/2+(k-(m-1)/2)*5,Y]));
+    if(i%2===0)M.placa('Placa de amarre',x0,x1,y,y+20,pts,{h:F,sep:50});
+    else for(const s of[1,-1])M.pon({n:'Placa de amarre',m:'Terciado 18 mm',med:`${Math.round(x1-x0)}×20`,L:null,p:rect(x0,x1,y,y+20),a:s>0?F:-F-1.8,b:s>0?F+1.8:-F,f:'zy',g:[0,1],e:[s*50,0,0],ck:'placa',k:kx(pts,s>0?F+1.8:-F-1.8,s)})}}
+  revisa(M);
   M.cota([-h-12,0,h],[-h-12,top,h],`${top} cm`);M.cota([-h,-8,h+10],[h,-8,h+10],`${L} cm`);return{}},
  medir:v=>[['Alto dibujado',`${v.N*10} cm`,'cálculo'],['Alto máximo: 3 × lado',`${v.L*3} cm`,'[G:2-48]'],['Alto recomendado en 4×4','120 cm (4 pies)','[G:2-48]'],['Relación actual',`${(v.N*10/v.L).toFixed(1).replace('.',',')} veces el lado${v.N*10>v.L*3?'. NO CUMPLE':v.N*10>120?'. Sobre lo recomendado':''}`,'cálculo']],
  mt:['Maderos de 40 cm como mínimo. [R6:18]','Con más de 1 m de alto, poner listones guía de 1×4 en las cuatro caras, 3 clavos de 2,5" por unión. [R6:18] [R6:19]','Carga = área de contacto × número de apoyos × resistencia de la madera (500 psi en Douglas Fir). [G:2-48]','6×6: 60.000 lb (27.200 kg) con 2×2 y 135.000 lb (61.200 kg) con 3×3. [G:2-48]','Otras maderas: 85% o 75% de la carga. [G:2-48]'],uniones:['caja'],
  tabla:{c:'[G:2-48]',h:['4×4','GOA','BRU'],f:[['2×2','24.000 lb (10.886 kg)','10.800 kg'],['3×3','54.000 lb (24.494 kg)','24 t']]},
- ojo:['**Altura máxima.** GOA recomienda 4 pies (1,2 m) en 4×4 [G:2-48]. RUPEC dice 1,50 m o 3 veces el largo [R6:18] y 1,35 [R6:17], este último impreso en "cm".','**Caja inclinada: error de unidades peligroso.** RUPEC permite hasta 30 **grados** [R6:21]. GOA permite 30 **por ciento**, unos 15 a 17 grados [G:2-49]. Usar el límite de GOA hasta aclararlo.','**Carga.** BRU da 10.800 kg y también "12 t" para la caja de 2×2 [B5:9] [B5:10].']},
+ ojo:['**Altura máxima.** GOA recomienda 4 pies (1,2 m) en 4×4 [G:2-48]. RUPEC dice 1,50 m o 3 veces el largo [R6:18] y 1,35 [R6:17], este último impreso en "cm".','**Caja inclinada: error de unidades peligroso.** RUPEC permite hasta 30 **grados** [R6:21]. GOA permite 30 **por ciento**, unos 15 a 17 grados [G:2-49]. Usar el límite de GOA hasta aclararlo.','**Carga.** BRU da 10.800 kg y también "12 t" para la caja de 2×2 [B5:9] [B5:10].','**Placa de amarre.** RUPEC dibuja terciado de 20 cm de alto [R6:20]. GOA pide 1,5 veces el alto del madero, unos 15 cm en 4×4 [G:2-47]. El modelo usa 20 cm, para que los clavos queden lejos del borde.']},
 {id:'empalme',n:'Unión de maderos',g:'Piezas',sub:'Para alargar un 4×4',clase:'Pieza',carga:'—',cc:'[R7:44]',lam:[],
  uso:'Para gran altura o cuando falta largo. Siempre por los dos costados y con la unión apoyada por diagonales u horizontales. [R7:44]',
  pr:[{k:'L',n:'Largo del 2×4',min:60,max:90,v:60,st:10,u:'cm'}],

@@ -28,7 +28,7 @@ class Modelo{
   caja(n,m,x0,x1,y0,y1,z0,z1,o={}){const dx=x1-x0,dy=y1-y0,dz=z1-z0;const z=dz>=dx&&dz>=dy;
     return this.pon({n,m,L:Math.round(Math.max(dx,dy,dz)),p:z?rect(z0,z1,y0,y1):rect(x0,x1,y0,y1),a:z?x0:z0,b:z?x1:z1,f:z?'zy':'xy',g:z?[1,0]:dx>=dy?[1,0]:[0,1],...o})}
   // Madero plano entre dos puntos del marco f
-  liston(n,m,x1,y1,x2,y2,w,a,b,o={}){const{ext=0,...r}=o;return this.pon({n,m,L:Math.round(Math.hypot(x2-x1,y2-y1)+2*ext),p:barra(x1,y1,x2,y2,w,ext),a,b,g:[x2-x1,y2-y1],...r})}
+  liston(n,m,x1,y1,x2,y2,w,a,b,o={}){const{ext=0,lim,...r}=o;let pl=barra(x1,y1,x2,y2,w,ext);if(lim)pl=corta(pl,...lim);return this.pon({n,m,L:Math.round(Math.hypot(x2-x1,y2-y1)+2*ext),p:pl,a,b,g:[x2-x1,y2-y1],...r})}
   // Par de cuñas: lo encierra el rectángulo u0..u1 (espesor) x v0..v1 (largo). dir: eje del largo
   cunas(m,f,u0,u1,v0,v1,a,b,e1,e2,o={}){const L=Math.round(v1-v0),P=q=>o.largoU?q.map(([u,v])=>[v,u]):q,g=o.largoU?[1,0]:[0,1];
     this.pon({n:'Cuña',m,L,corte:'en diagonal',p:P([[u0,v0],[u1,v0],[u0,v1]]),a,b,f,g,e:e1});
