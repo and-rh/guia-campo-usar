@@ -1,18 +1,8 @@
 # cuerdas|Cuerdas, escalas y camillas|Nudos, tracción, arneses, camillaje y anclajes
 ## nudos|Nudos|ocho pescador ballestrinque prusik agua cinta munster dinamico
 > Peinado, apretado y con nudo de seguridad. Si hay duda, que lo revise otro. [B3:4] [B3:5] [B3:6]
-= Nudo | Para qué
-= Ocho simple | Base y tope al final de la cuerda
-= Ocho con presilla | Enganchar personas, camillas y líneas
-= Ocho con doble presilla | Anclar en dos puntos
-= Ocho aplicado | Rodear un anclaje cerrado
-= Ocho empalmado | Unir dos cuerdas
-= Doble pescador | Asegurar otros nudos
-= Ballestrinque | Amarrar camilla y tracción
-= Dinámico (Munster) | Frenar en la línea de seguridad
-= Prusik | Bloquear y regular
-= De agua | Unir cintas, solo cintas
-Usos según BRU. [B3:6] [B3:7] [B3:8] [B3:9]
++ Toca un nudo para verlo en 3D y paso a paso
+@ nudos
 - **Prusik:** cordín más delgado que la cuerda. BRU limita a dos vueltas. [B3:9]
 - **De agua:** dejar al menos 5 cm de cola, cinta plana y revisar seguido, porque se suelta. [B3:10]
 - **Ballestrinque:** asegurar la punta y no dejarlo sin vigilancia con carga. [B3:8]

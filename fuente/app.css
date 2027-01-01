@@ -116,3 +116,4 @@ details summary{cursor:pointer;min-height:56px;display:flex;align-items:center;f
 .dib .t{font-family:Barlow,sans-serif;font-size:15px!important;fill:var(--ink);stroke:none}.dib .b{font-weight:600;font-size:16px!important}.dib .ch{font-size:14px!important}.dib .az{fill:var(--az);font-weight:600}.dib text.ro{fill:var(--rojo);font-weight:600}.dib .vd{fill:light-dark(#176b2d,#7fd695);font-weight:600}.dib .bl{fill:#111}.dib .nn{fill:#111;font-weight:700}.dib .gr2{font-size:24px!important;font-weight:700}
 .dib .wh{fill:#fff}
 .dib,.dmk{max-width:480px}
+.fi ul.mod{padding-left:0}.fi ul.mod li{margin:0}
