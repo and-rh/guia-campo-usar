@@ -19,6 +19,12 @@ Una vez abierta con señal, queda guardada en el teléfono y funciona sin señal
 
 Los manuales originales no están en este repositorio. Sus derechos son de sus autores.
 
+## Derechos
+
+Todos los derechos reservados sobre el contenido propio. Este repositorio **no** tiene licencia abierta: que sea público permite verlo, no reutilizarlo. El detalle, con lo que pertenece a otros, está en [LICENSE.md](LICENSE.md).
+
+Para cambiar a nombre de quién va, edita `TITULAR` en `fuente/derechos.js` y genera la página.
+
 ## Carpetas
 
 - En la raíz y en `docs/`, iguales: la página lista para publicar (`index.html`, `sw.js`, íconos). Así funciona con cualquiera de las dos opciones de GitHub Pages. No la edites a mano, se genera desde `fuente/`.

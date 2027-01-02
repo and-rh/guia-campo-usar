@@ -100,7 +100,7 @@ function busca(q){const w=nor(q).split(/\s+/).filter(x=>x.length>1).map(raiz);co
   r.innerHTML=f.length?`<p style="margin:14px 0 0"><b>${f.length} resultado${f.length>1?'s':''}</b></p><ul class="ind">${f.map(({x,m})=>{let s=(m>=0?x.l[m]:x.d).replace(/\*\*/g,'');const c=(s.match(/\[[^\]]+\]/g)||[]).join(' ');s=s.replace(/\s*\[[^\]]+\]/g,'');const k=Math.max(0,nor(s).indexOf(w[0])-70);if(s.length>190)s=(k?'…':'')+s.slice(k,k+185)+'…';return`<li><a href="${x.h}"><b>${ma(x.t)}</b><span>${ma(s)} ${cita(c)}</span></a></li>`}).join('')}</ul>`:`<p class="aviso" style="margin-top:14px">Nada con "${esc(q)}". Prueba con una sola palabra, por ejemplo "cuña" o "muro".</p>`}
 
 // ---------- Navegación ----------
-const PIE=`<footer><div class="an"><p><b>Fuentes.</b> BRU: Manual del Participante, Curso BRU, lecciones 1 a 7. RUPEC: lecciones 1 a 8 y material de referencia. GOA 2022: USACE US&R Shoring Operations Guide. Las citas dan la página impresa.</p></div></footer>`;
+const PIE=`<footer><div class="an"><p><b>Fuentes.</b> BRU: Manual del Participante, Curso BRU, lecciones 1 a 7. RUPEC: lecciones 1 a 8 y material de referencia. GOA 2022: USACE US&R Shoring Operations Guide. Las citas dan la página impresa.</p><p>${PIE_DER}</p></div></footer>`;
 const pila=[];
 const padre=h=>h.startsWith('ap-')?'q-'+QUE.find(q=>q[3].some(x=>x[0]===h.slice(3)))[0]:h==='peso'?'calculadoras':h.startsWith('k-')?'marcajes':h.startsWith('n-')?'f-nudos':h.startsWith('q-')||h==='m-apuntalar'?'apuntalamientos':h.startsWith('f-')?'m-'+(FICHAS.find(f=>f.id===h.slice(2))||{m:'mando'}).m:'inicio';
 const LET=[1,1.18,1.4],guarda=()=>{try{localStorage.setItem('guia-usar',JSON.stringify({z:E.z,pi:E.pi}))}catch{}},letra=()=>document.documentElement.style.setProperty('--z',LET[E.z||0]);
@@ -120,6 +120,7 @@ function ver(){const h=location.hash.slice(1)||'inicio',D=$('#vista');S=null;doc
   else if(h==='apuntalamientos')D.innerHTML=indiceAp()+PIE;
   else if(h==='peso'){D.innerHTML=peso()+PIE;montaPeso();scrollTo(0,0);ult=h;return}
   else if(h==='calculadoras')D.innerHTML=`<div class="an fi"><h1>Calculadoras</h1><p style="margin-top:10px">Usan las fórmulas de los manuales. Comprobar el resultado con una segunda persona.</p>${calc('peso')}${Object.keys(CAL).map(calc).join('')}</div>`+PIE;
+  else if(h==='derechos')D.innerHTML=`<div class="an fi">${derechosHtml()}</div>`+PIE;
   else if(h==='diferencias')D.innerHTML=diferencias()+PIE;
   else{D.innerHTML=inicio()+PIE;$('#q').value=E.q||'';busca(E.q||'');$('#q').oninput=e=>busca(e.target.value);$('#q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}}
   document.querySelectorAll('.calc').forEach(c=>{for(const i of c.querySelectorAll('input,select'))if(E.c?.[i.id]!=null)i.value=E.c[i.id];calcula(c);c.oninput=e=>{(E.c||={})[e.target.id]=e.target.value;calcula(c)}});scrollTo(0,h===ult?pos:0);ult=h}
