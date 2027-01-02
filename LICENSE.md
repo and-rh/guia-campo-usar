@@ -4,7 +4,7 @@ Este repositorio **no** tiene licencia abierta.
 
 ## Lo que es propio
 
-© 2026 and-rh. Todos los derechos reservados sobre lo creado para esta guía, en la medida en que la ley lo protege:
+© 2026 Andre Hernan Vargas Peña (@andrh10). Todos los derechos reservados sobre lo creado para esta guía, en la medida en que la ley lo protege:
 
 - La redacción propia de las fichas y los pasos, su selección y su orden.
 - Los modelos 3D, los dibujos propios y los simuladores de marcaje.
